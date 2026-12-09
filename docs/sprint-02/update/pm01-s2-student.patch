@@ -1,0 +1,1112 @@
+diff --git a/docs/sprint-02/README.md b/docs/sprint-02/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..35cd3992444fde1796e4e8f5af2364918e23629b
+--- /dev/null
++++ b/docs/sprint-02/README.md
+@@ -0,0 +1,45 @@
++# Спринт 02 · Управление доступом и защита
++
++Продолжаем работу с личным стендом. Старые HTML, заявки и коммиты сохраняются. Установка новых инструментов и создание учебных объектов не требуют удаления тома PostgreSQL.
++
++## Что появится после применения патча
++
++Патч добавляет 21 файл: рабочие материалы в `sprint-02/` и документацию в `docs/sprint-02/`. Это подготовка к заданиям, а не их выполнение. Никакие пользователи, группы, роли БД и сетевые устройства автоматически не создаются.
++
++| Файл или каталог | Для чего нужен |
++|---|---|
++| [VARIANTS.md](VARIANTS.md) и [sprint-02/variants.json](../../sprint-02/variants.json) | Ваш вариант: код подразделения, схема БД, VLAN, IP-адреса и порты. Первый файл удобно читать, второй используется программой подготовки БД. |
++| [tasks/](tasks/) | Порядок выполнения и результаты каждой из трёх задач. Точные индивидуальные условия — в YouGile. |
++| [guides/](guides/) | Практические руководства: Linux, ACL, Bash, PostgreSQL, Packet Tracer и Wireshark. |
++| [assets/](assets/) | Наглядные схемы сетей трёх компаний и принцип захвата трафика. SVG — иллюстрации, а не готовые проекты Packet Tracer. |
++| [templates/REPORT.md](templates/REPORT.md) | Необязательный шаблон для записи команд, проверок и выводов. |
++| [prepare-db.py](../../sprint-02/scripts/prepare-db.py) | Подготовка учебной схемы для S2-02 в работающей БД. Запускается из корня стенда только при переходе к этой задаче. |
++| [sprint-02/sql/](../../sprint-02/sql/) | `s2_ts.sql` — TechStore, `s2_lt.sql` — LogiTrans, `s2_sp.sql` — ServicePro. Сценарий сам выбирает файл по коду работающего приложения. Вручную запускать все три не нужно. |
++
++## С чего начать после обновления
++
++1. Убедитесь, что коммит с обновлением отправлен в свой `main`, и откройте этот README. Если патч уже применён, повторять его применение не нужно.
++2. Найдите свою строку в [таблице вариантов](VARIANTS.md) и сверьте код с индивидуальной карточкой YouGile. В корне личного репозитория подготовьте каталог для результатов. Например, для SP-35:
++
++   ```bash
++   mkdir -p work/sprint-02/SP-35
++   ```
++
++   Подставьте свой код вместо SP-35. Здесь будут ваши файлы, а не файлы, выданные преподавателем.
++3. Если основная система уже развёрнута, проверьте её по [проверкам в START.md](guides/START.md#проверка-после-обновления). Не удаляйте существующие данные. Если предыдущие задания не закончены, согласуйте порядок с преподавателем: S1-01 необходима для начала S2-01, а рабочая S1-03 — для проверки API и работы с БД.
++
++### Порядок выполнения задач
++
++| Задача | Что открыть и сделать | Что создаёте самостоятельно в каталоге своего варианта |
++|---|---|---|
++| S2-01 | [Задание](tasks/S2-01.md), [Linux и ACL](guides/LINUX.md), [Bash](guides/BASH.md). Настроить учебных пользователей и права, затем написать скрипт HTTP-проверки. SQL пока не запускать. | `linux.md`, `check-service.sh` |
++| S2-02 | После S2-01 и S1-03 открыть [задание](tasks/S2-02.md) и [руководство](guides/POSTGRESQL.md). Выполнить `python3 sprint-02/scripts/prepare-db.py`, настроить роли и проверить разрешения и отказы. | `roles.sql`, `db.md` |
++| S2-03 | После предыдущих задач открыть [задание](tasks/S2-03.md), [Packet Tracer](guides/PACKET_TRACER.md), свою схему из `assets/` и параметры варианта. Собрать сеть на локальном компьютере, проверить VLAN и ACL. [Wireshark](guides/WIRESHARK.md) — ознакомительная практика. | `network.pkt`, `network.md` |
++
++После каждой задачи сохраните собственные файлы и технические доказательства по карточке YouGile. Git хранит файлы и коммиты, но не состояние пользователей Linux, работающих контейнеров и данных БД. Поэтому фиксируйте выполненные команды и проверки; `roles.sql` позволит воспроизвести права в новой среде. Не добавляйте `.env` или секреты.
++
++Когда все три задачи приняты, создайте снимок `sprint-02/base` в своём репозитории. INC-02 выполняется позднее по отдельной инструкции, в отдельном Codespace. Патч обновления сам инцидент не создаёт.
++
++INC-02 выдаётся преподавателем отдельным комплектом после приёмки основных задач. Сценарий инцидента не входит в рабочий стенд.
++
++Индивидуальные доказательства и сроки — в YouGile. Подробные лекции и тренажёры находятся в `pm01-course-materials/sprint-02/`.
+diff --git a/docs/sprint-02/VARIANTS.md b/docs/sprint-02/VARIANTS.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..5e451656adcc6a7b5f3a08afec08dfbf57b78c61
+--- /dev/null
++++ b/docs/sprint-02/VARIANTS.md
+@@ -0,0 +1,22 @@
++# Варианты второго спринта
++
++Маска всех сетей 255.255.255.0. Trunk: Gi0/1 на 2960 → Gi0/0 на 1941. Все три компании имеют одинаковую сложность. TS-15 резервный и не используется.
++
++| Вариант | Код | БД | VLAN | PC1 / PC2 | Server | Шлюзы | Порты PC1 / PC2 / Server |
++|---|---|---|---|---|---|---|---|
++| 1.1 | TS-11 | `s2_ts.inventory` | 10/20 | 10.11.10.10 / 10.11.10.11 | 10.11.20.10 | 10.11.10.1 / 10.11.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
++| 1.2 | TS-12 | `s2_ts.inventory` | 10/20 | 10.12.10.10 / 10.12.10.11 | 10.12.20.10 | 10.12.10.1 / 10.12.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
++| 1.3 | TS-13 | `s2_ts.inventory` | 10/20 | 10.13.10.10 / 10.13.10.11 | 10.13.20.10 | 10.13.10.1 / 10.13.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
++| 1.4 | TS-14 | `s2_ts.inventory` | 10/20 | 10.14.10.10 / 10.14.10.11 | 10.14.20.10 | 10.14.10.1 / 10.14.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
++| 2.1 | LT-21 | `s2_lt.shipments` | 30/40 | 10.21.30.10 / 10.21.30.11 | 10.21.40.10 | 10.21.30.1 / 10.21.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
++| 2.2 | LT-22 | `s2_lt.shipments` | 30/40 | 10.22.30.10 / 10.22.30.11 | 10.22.40.10 | 10.22.30.1 / 10.22.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
++| 2.3 | LT-23 | `s2_lt.shipments` | 30/40 | 10.23.30.10 / 10.23.30.11 | 10.23.40.10 | 10.23.30.1 / 10.23.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
++| 2.4 | LT-24 | `s2_lt.shipments` | 30/40 | 10.24.30.10 / 10.24.30.11 | 10.24.40.10 | 10.24.30.1 / 10.24.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
++| 2.5 | LT-25 | `s2_lt.shipments` | 30/40 | 10.25.30.10 / 10.25.30.11 | 10.25.40.10 | 10.25.30.1 / 10.25.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
++| 3.1 | SP-31 | `s2_sp.work_orders` | 50/60 | 10.31.50.10 / 10.31.50.11 | 10.31.60.10 | 10.31.50.1 / 10.31.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
++| 3.2 | SP-32 | `s2_sp.work_orders` | 50/60 | 10.32.50.10 / 10.32.50.11 | 10.32.60.10 | 10.32.50.1 / 10.32.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
++| 3.3 | SP-33 | `s2_sp.work_orders` | 50/60 | 10.33.50.10 / 10.33.50.11 | 10.33.60.10 | 10.33.50.1 / 10.33.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
++| 3.4 | SP-34 | `s2_sp.work_orders` | 50/60 | 10.34.50.10 / 10.34.50.11 | 10.34.60.10 | 10.34.50.1 / 10.34.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
++| 3.5 | SP-35 | `s2_sp.work_orders` | 50/60 | 10.35.50.10 / 10.35.50.11 | 10.35.60.10 | 10.35.50.1 / 10.35.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
++
++Машиночитаемые параметры: [variants.json](../../sprint-02/variants.json).
+diff --git a/docs/sprint-02/assets/s2_lt-network.svg b/docs/sprint-02/assets/s2_lt-network.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..17430749b5dc05d2815839c6538b565b1c240aba
+--- /dev/null
++++ b/docs/sprint-02/assets/s2_lt-network.svg
+@@ -0,0 +1,19 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
++<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
++<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
++<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">LogiTrans: два сегмента и контроль доступа</text>
++<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
++<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
++<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Диспетчеры</text>
++<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/2 · PC2 Fa0/4</text>
++<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 30</text>
++<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
++<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
++<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер логистики</text>
++<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/6</text>
++<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 40</text>
++<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
++<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
++<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
+diff --git a/docs/sprint-02/assets/s2_sp-network.svg b/docs/sprint-02/assets/s2_sp-network.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..040def725b13c58b8324b0dcc65a31bbf8035057
+--- /dev/null
++++ b/docs/sprint-02/assets/s2_sp-network.svg
+@@ -0,0 +1,19 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
++<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
++<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
++<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">ServicePro: два сегмента и контроль доступа</text>
++<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
++<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
++<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Инженеры</text>
++<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/3 · PC2 Fa0/5</text>
++<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 50</text>
++<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
++<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
++<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер обслуживания</text>
++<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/7</text>
++<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 60</text>
++<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
++<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
++<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
+diff --git a/docs/sprint-02/assets/s2_ts-network.svg b/docs/sprint-02/assets/s2_ts-network.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..d35fde2405b215723419ad341f4b39ef7cbca7aa
+--- /dev/null
++++ b/docs/sprint-02/assets/s2_ts-network.svg
+@@ -0,0 +1,19 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
++<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
++<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
++<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">TechStore: два сегмента и контроль доступа</text>
++<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
++<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
++<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
++<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Магазины</text>
++<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/1 · PC2 Fa0/3</text>
++<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 10</text>
++<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
++<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
++<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер учёта</text>
++<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/5</text>
++<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 20</text>
++<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
++<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
++<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
+diff --git a/docs/sprint-02/assets/wireshark.svg b/docs/sprint-02/assets/wireshark.svg
+new file mode 100644
+index 0000000000000000000000000000000000000000..3a89c29b80485e14228ec1e86b46859246824806
+--- /dev/null
++++ b/docs/sprint-02/assets/wireshark.svg
+@@ -0,0 +1,17 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
++<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
++<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
++<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">Wireshark получает копию пакетов</text>
++<path d="M260 120 L740 120" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
++<text x="500.0" y="110.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">запрос</text>
++<path d="M740 165 L260 165" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
++<text x="500.0" y="155.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">ответ</text>
++<path d="M145 190 L145 270" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
++<text x="145.0" y="220.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">копия</text>
++<rect x="30" y="90" width="230" height="100" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Клиент</text>
++<text x="145.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">curl / браузер</text>
++<rect x="740" y="90" width="230" height="100" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="855.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер</text>
++<text x="855.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">HTTP / HTTPS</text>
++<rect x="30" y="270" width="320" height="85" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="190.0" y="302" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Wireshark</text>
++<text x="190.0" y="328" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Точка наблюдения</text>
++<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">Захват только на разрешённом интерфейсе; анализатор не является межсетевым экраном.</text></svg>
+diff --git a/docs/sprint-02/guides/BASH.md b/docs/sprint-02/guides/BASH.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..0a24a5e91789e233b163aad1f888f9749d14f20e
+--- /dev/null
++++ b/docs/sprint-02/guides/BASH.md
+@@ -0,0 +1,34 @@
++# Окружение и Bash
++
++Переменная оболочки создаётся присваиванием без пробелов. `export` делает её доступной дочерним процессам. `printenv` показывает экспортированное значение; `unset` удаляет переменную.
++
++```bash
++MODE=demo
++echo "$MODE"
++export MODE
++bash -c 'echo "$MODE"'
++printenv MODE
++unset MODE
++```
++
++У приложения можно проверять конкретный параметр, не печатая пароли:
++
++```bash
++docker compose exec -T app printenv UNIT_CODE
++```
++
++`.env` используется Compose для подстановки значений; `environment:` передаёт выбранные значения в контейнер. Изменение `.env` не меняет уже запущенный процесс автоматически. Не выводите весь `env` и `docker compose config` в отчёт: там могут быть секреты. Не изменяйте рабочий пароль БД в этом упражнении.
++
++## Напишите собственную проверку
++
++В `work/sprint-02/ВАШ-КОД/check-service.sh` используйте shebang `#!/usr/bin/env bash`, аргумент URL со значением по умолчанию, `curl` с таймаутом и получение HTTP-статуса. `curl -sS -o /dev/null -w '%{http_code}' --max-time 5 URL` возвращает статус в stdout; сетевой сбой даёт ненулевой код завершения. Примените `if`, `printf`, `exit`. При HTTP 200 выводите OK и код 0; при другом статусе/сбое — ERROR в stderr и ненулевой код. Не копируйте готовое решение: учебник содержит аналогичные короткие примеры.
++
++```bash
++bash -n work/sprint-02/ВАШ-КОД/check-service.sh
++bash work/sprint-02/ВАШ-КОД/check-service.sh http://127.0.0.1:8080/api/health
++echo $?
++bash work/sprint-02/ВАШ-КОД/check-service.sh http://127.0.0.1:8080/does-not-exist
++echo $?
++```
++
++Вместо ВАШ-КОД укажите свой код. Ожидается 0 и ненулевой код соответственно; при демонстрации объясните `$1`, кавычки, `if`, `>&2` и `$?`. Код завершения читают сразу после команды. Скрипт не должен менять систему. Не используйте `bash -x` с секретами.
+diff --git a/docs/sprint-02/guides/LINUX.md b/docs/sprint-02/guides/LINUX.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb9b38850554b1bf6e93ecc1d0cfac88fa893a9d
+--- /dev/null
++++ b/docs/sprint-02/guides/LINUX.md
+@@ -0,0 +1,67 @@
++# Linux: пользователи, группы и права
++
++Работаем в личном Linux Codespace с sudo. Не меняем `vscode`, права `web/public` и системные политики sudo. Пользователи и права ОС не хранятся в Git: записывайте выполненные команды в свой `linux.md`.
++
++**Кто выполняет команду?**
++
++```bash
++whoami
++id
++groups
++getent passwd s2operator
++getent group s2readers
++```
++
++Создайте учебные записи один раз, если их ещё нет. `-m` создаёт домашний каталог, `-s` задаёт оболочку, `-aG` добавляет к дополнительной группе, не удаляя остальные.
++
++```bash
++sudo groupadd s2readers
++sudo useradd -m -s /bin/bash s2operator
++sudo useradd -m -s /bin/bash s2guest
++sudo usermod -aG s2readers s2operator
++id s2operator
++```
++
++Если записи уже создавали на занятии, проверьте их вместо повторного создания. Не выдавайте учебным пользователям sudo или реальные пароли.
++
++**Разрешаем чтение отдельного ресурса.** Пример на новом каталоге `/opt/pm01-s2`. Если он занят другой работой, остановитесь. Подставьте собственный код вместо SP-35.
++
++```bash
++sudo mkdir -p /opt/pm01-s2
++sudo chown root:s2readers /opt/pm01-s2
++sudo chmod 750 /opt/pm01-s2
++printf 'unit=SP-35\n' | sudo tee /opt/pm01-s2/status.txt
++sudo chown root:s2readers /opt/pm01-s2/status.txt
++sudo chmod 640 /opt/pm01-s2/status.txt
++```
++
++`750` даёт группе проход и чтение списка каталога. `640` даёт группе только чтение файла. Не используйте `chmod 777`.
++
++```bash
++ls -ld /opt/pm01-s2
++sudo ls -l /opt/pm01-s2/status.txt
++sudo -u s2operator cat /opt/pm01-s2/status.txt
++sudo -u s2guest cat /opt/pm01-s2/status.txt
++```
++
++Оператор читает, гость получает `Permission denied`. Проверка от root не доказывает права обычного пользователя. Для проверки записи можно выполнить `sudo -u s2operator test -w /opt/pm01-s2/status.txt; echo $?` (ожидается 1).
++
++**ACL.** Если `getfacl` отсутствует, установите `sudo apt-get update` и `sudo apt-get install -y acl` в Debian/Ubuntu Codespace. Если файловая система не поддерживает ACL, согласуйте демонстрацию в учебной VM.
++
++```bash
++sudo setfacl -m u:s2guest:--x /opt/pm01-s2
++sudo setfacl -m u:s2guest:r-- /opt/pm01-s2/status.txt
++sudo getfacl /opt/pm01-s2/status.txt
++sudo -u s2guest cat /opt/pm01-s2/status.txt
++```
++
++Гость теперь читает известный файл. `+` в `ls -l` обычно указывает на расширенный механизм доступа; смотрите `getfacl`. Маска ограничивает эффективные права группы и именованных записей. Уберите только временные записи:
++
++```bash
++sudo setfacl -x u:s2guest /opt/pm01-s2/status.txt
++sudo setfacl -x u:s2guest /opt/pm01-s2
++sudo -u s2guest cat /opt/pm01-s2/status.txt
++sudo -u s2operator cat /opt/pm01-s2/status.txt
++```
++
++Гость снова получает отказ, оператор читает. Сохраните матрицу, команды и результаты до/после в `linux.md`. Не добавляйте `/etc/shadow` или пароли.
+diff --git a/docs/sprint-02/guides/PACKET_TRACER.md b/docs/sprint-02/guides/PACKET_TRACER.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8159dee2f11f10117db57f2eff960c52bc4e9dcb
+--- /dev/null
++++ b/docs/sprint-02/guides/PACKET_TRACER.md
+@@ -0,0 +1,83 @@
++# Packet Tracer: VLAN, маршрутизация и ACL
++
++Программа устанавливается на локальный компьютер, не в Codespaces. Официальный ресурс: https://www.netacad.com/resources/lab-downloads . Используйте доступную преподавателю версию 8.2.x или совместимую актуальную; старую сборку скачивайте только из официального источника, если она доступна. Войдите в учебный аккаунт Cisco при необходимости.
++
++## Соберите топологию
++
++- TechStore: [магазины и учёт](../assets/s2_ts-network.svg).
++- LogiTrans: [диспетчеры и логистика](../assets/s2_lt-network.svg).
++- ServicePro: [инженеры и обслуживание](../assets/s2_sp-network.svg).
++
++Добавьте Router 1941, Switch 2960, два PC и Server. Кабель Copper Straight-Through. Подключите PC и Server к своим Fa-портам, Gi0/1 коммутатора к Gi0/0 маршрутизатора. На PC и Server откройте Desktop → IP Configuration; введите адрес, /24 (255.255.255.0) и шлюз из [таблицы](../VARIANTS.md). На Server → Services → HTTP включите HTTP. Если имена интерфейсов отличаются, используйте фактические из `show ip interface brief`.
++
++## Пример на отдельной учебной сети
++
++Пример VLAN 10/20, адреса 192.168.10.0/24 и 192.168.20.0/24; НЕ копируйте их в свой вариант. Команды IOS вводите по строкам в CLI.
++
++```text
++enable
++configure terminal
++vlan 10
++ name CLIENTS
++exit
++vlan 20
++ name SERVERS
++exit
++interface range fa0/1 - 2
++ switchport mode access
++ switchport access vlan 10
++exit
++interface fa0/3
++ switchport mode access
++ switchport access vlan 20
++exit
++interface gi0/1
++ switchport mode trunk
++ switchport trunk allowed vlan 10,20
++exit
++end
++show vlan brief
++show interfaces trunk
++```
++
++Access-порт относится к одной VLAN; trunk переносит кадры нескольких VLAN с метками 802.1Q. На 2960 не требуется `switchport trunk encapsulation dot1q`. Если порты не смежные, настраивайте каждый отдельно. Маршрутизатор:
++
++```text
++enable
++configure terminal
++interface gi0/0
++ no shutdown
++exit
++interface gi0/0.10
++ encapsulation dot1Q 10
++ ip address 192.168.10.1 255.255.255.0
++exit
++interface gi0/0.20
++ encapsulation dot1Q 20
++ ip address 192.168.20.1 255.255.255.0
++exit
++end
++show ip interface brief
++show ip route
++```
++
++До ACL проверьте ping между клиентом и сервером, затем откройте `http://192.168.20.10` в браузере PC (в примере Server имеет .10). Повторите при первом таймауте ARP. После успешной маршрутизации настройте фильтр:
++
++```text
++configure terminal
++ip access-list extended S2_CLIENTS
++ permit tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80
++ deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
++ permit ip any any
++exit
++interface gi0/0.10
++ ip access-group S2_CLIENTS in
++exit
++end
++show access-lists
++show ip interface gi0/0.10
++```
++
++Wildcard 0.0.0.255 соответствует /24. ACL проверяется сверху вниз, первое совпадение определяет результат. `in` — при поступлении с VLAN клиентов на маршрутизатор. HTTP к серверу разрешён, ping к серверу запрещён; остальные обращения в данном примере разрешены последней строкой. Это не полноценный межсетевой экран и не двусторонняя политика. Проверьте HTTP и ping с обоих PC, проверьте счётчики (если доступны в модели). Если ACL блокирует всё, проверьте адреса, порядок строк и направление.
++
++На обоих устройствах `copy running-config startup-config` (подтвердить Enter). Затем File → Save As → `network.pkt`. Сохраните также `network.md`: адреса, порты, правила, результаты до/после. Файл `.pkt` создаётся в Packet Tracer вручную; SVG — схема, не готовый проект. Симулятор не подключён к реальной сети Codespaces.
+diff --git a/docs/sprint-02/guides/POSTGRESQL.md b/docs/sprint-02/guides/POSTGRESQL.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf67099c36b8d682c806dd1f08eda0ded2e8df0e
+--- /dev/null
++++ b/docs/sprint-02/guides/POSTGRESQL.md
+@@ -0,0 +1,22 @@
++# Разграничение доступа PostgreSQL
++
++Работаем в действующем контейнере `db`. В `public.tickets` и роли приложения `labuser` ничего не меняем. Подготовка создаёт отдельную учебную схему по вашему варианту и две синтетические строки. SQL запускается явно, поэтому не требуется удалять том `pgdata`.
++
++```bash
++python3 sprint-02/scripts/prepare-db.py
++docker compose exec db psql -U labuser -d labdb
++```
++
++В `psql`: `\dn` — схемы, `\du` — роли, `\dt s2_ts.*` — таблицы схемы (замените на свою), `\q` — выход. `labuser` в учебной конфигурации — администратор; это не рабочая модель на производстве.
++
++## Политика
++
++Создайте роли `s2_reader` и `s2_editor` с `NOLOGIN` (без паролей), без суперправ. Роли являются общими именами только внутри личной БД. Читатель: `SELECT`. Редактор: `SELECT`, `INSERT`, `UPDATE`. Обеим запрещён `DELETE`. Доступ к схеме требует `USAGE`, к таблице — отдельный `GRANT`. Никаких `GRANT ALL` и прав `PUBLIC`. Для повторного запуска используйте проверку существования ролей в `pg_roles` либо создавайте их только один раз; не удаляйте существующие роли вслепую. Подготовьте собственный `roles.sql` для воспроизведения после новой среды. Пример для отдельной демонстрационной таблицы есть в учебнике; примените команды к своему объекту из таблицы вариантов.
++
++```sql
++SELECT rolname, rolsuper, rolcanlogin FROM pg_roles WHERE rolname IN ('s2_reader','s2_editor');
++```
++
++Проверяйте в отдельных командах psql: `SET ROLE s2_reader;` → `SELECT * FROM ваша_схема.ваша_таблица;` → попытка `INSERT` (должна завершиться отказом) → `RESET ROLE;`. Для редактора выполните разрешённые операции над тестовой строкой с `id=99` и своим `unit_code`. Безопасный способ — `BEGIN; SET LOCAL ROLE s2_editor;` → `INSERT`, `UPDATE` → `ROLLBACK;`. Для отказа DELETE используйте отдельную транзакцию и `ROLLBACK` после ошибки; отказ не должен удалять исходные данные. Если ошибка произошла в транзакции, сначала `ROLLBACK`.
++
++Проверка матрицы `has_table_privilege('s2_reader','ваша_схема.ваша_таблица','INSERT')` должна вернуть `f`; проверьте также SELECT, UPDATE, DELETE для обеих ролей. `SET ROLE` проверяет авторизацию, но не является проверкой входа по паролю. Оставьте итоговую политику в БД и сохраните SQL. Файл должен воспроизводить роли и привилегии с чистой учебной схемы; при повторном применении не расширять права. Для INC-02 он понадобится в новом Codespace.
+diff --git a/docs/sprint-02/guides/START.md b/docs/sprint-02/guides/START.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..03f73d3b6433f14186eb14a38e76de3819cbcf8c
+--- /dev/null
++++ b/docs/sprint-02/guides/START.md
+@@ -0,0 +1,36 @@
++# Переход на второй спринт
++
++Если вы уже применили патч, не повторяйте обновление: переходите к [проверке после обновления](#проверка-после-обновления) и [карте файлов второго спринта](../README.md#что-появится-после-применения-патча).
++
++В основном личном Codespace завершите предыдущие работы и сохраните их в `main`. Не клонируйте преподавательскую ветку поверх своего репозитория. Получите у преподавателя добавочный патч для студентов, загрузите в Explorer и переместите в домашний каталог:
++
++```bash
++mv pm01-s2-student.patch ~/pm01-s2-student.patch
++git status
++git branch --show-current
++git apply --stat ~/pm01-s2-student.patch
++git apply --check ~/pm01-s2-student.patch
++git apply ~/pm01-s2-student.patch
++```
++
++Ветка должна быть `main`, рабочая копия — без несохранённой работы. `--check` ничего не меняет. При ошибке не применяйте повторно или принудительно. После применения проверьте `git status`, добавьте только новые `sprint-02/` и `docs/sprint-02/`, закоммитьте и отправьте. Если навигатор старой версии не содержит ссылки, откройте `docs/sprint-02/README.md` напрямую.
++
++```bash
++git add sprint-02 docs/sprint-02
++git commit -m "docs: add sprint 02 materials"
++git push
++```
++
++Проверьте `.env`: `git check-ignore .env` (должен вывести `.env`) и `git ls-files -- .env` (ничего). Если `.env` не игнорируется, добавьте в свой `.gitignore` строки `/.env`, `/.env.*`, `!/.env.example` (если их ещё нет). Если файл уже отслеживается, после согласования выполните `git rm --cached .env`: локальный файл останется. Сохраните изменение `.gitignore` и индекса отдельным коммитом. Ранее опубликованные реальные секреты нужно заменить: удаление из текущей версии не стирает историю. Не публикуйте секреты.
++
++## Проверка после обновления
++
++Проверьте прежнюю систему:
++
++```bash
++docker compose ps
++curl -i http://127.0.0.1:8080/api/health
++curl -i http://127.0.0.1:8080/api/info
++```
++
++При необходимости запустите `docker compose up -d --build` из корня стенда. Приватный порт 8080. Работайте по своему коду в [таблице вариантов](../VARIANTS.md). Создайте `work/sprint-02/ВАШ-КОД/` для собственных материалов. В конце недели после приёмки всех трёх задач сделайте снимок `sprint-02/base` в **своём** репозитории и отдельную инцидентную ветку по выданной инструкции. Преподавательская ветка с тем же именем не является вашим снимком.
+diff --git a/docs/sprint-02/guides/WIRESHARK.md b/docs/sprint-02/guides/WIRESHARK.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f9c4d930231c4f652399ab5adb5e36b7e71d73e
+--- /dev/null
++++ b/docs/sprint-02/guides/WIRESHARK.md
+@@ -0,0 +1,13 @@
++# Wireshark: первое знакомство
++
++Официальная загрузка: https://www.wireshark.org/download.html . Windows: установите Wireshark и предложенный Npcap; macOS: официальный пакет и доступ к capture interfaces (ChmodBPF по инструкции пакета); Linux: пакет `wireshark` вашей ОС, настройте разрешения захвата согласно документации дистрибутива. Не запускайте весь GUI от root. Анализируем только собственный тестовый трафик.
++
++На локальном компьютере с Python 3 откройте пустую папку без личных файлов и запустите `python3 -m http.server 18084 --bind 127.0.0.1` (Windows: `py -3 -m http.server 18084 --bind 127.0.0.1`). Это отдельный учебный сервер. Выберите интерфейс loopback (Windows: Npcap Loopback Adapter; macOS: lo0; Linux: lo), начните захват. В другом терминале `curl http://127.0.0.1:18084/` (Windows PowerShell: `curl.exe`). Остановите захват, остановите сервер Ctrl+C.
++
++В верхней строке Wireshark введите display filter `tcp.port == 18084`. Если HTTP не распознан на нестандартном порту, правой кнопкой → Decode As → HTTP (при необходимости). Посмотрите SYN, SYN/ACK, ACK, GET, ответ. Follow → TCP Stream показывает полезную нагрузку выбранного соединения. Сохраните только учебный захват в `.pcapng` при желании. `http.request` и `tcp.flags.syn == 1` — фильтры отображения; `tcp port 18084` — фильтр захвата, синтаксис другой.
++
++![Точка наблюдения](../assets/wireshark.svg)
++
++Wireshark получает копии пакетов; он не блокирует трафик. В Packet Tracer используйте Simulation, а не ожидайте, что виртуальные пакеты появятся в Wireshark на физическом интерфейсе. Через браузер Codespaces локальный Wireshark обычно видит шифрованное соединение с облаком, а не внутреннюю bridge-сеть. Полный практикум по трафику — следующий спринт.
++
++Руководство: https://www.wireshark.org/docs/wsug_html_chunked/ . На S2-03 это ознакомительное упражнение, отдельный pcap не требуется для приёмки.
+diff --git a/docs/sprint-02/tasks/S2-01.md b/docs/sprint-02/tasks/S2-01.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..88ef52c98e56b4ffb3635dde2c7663de5865ce20
+--- /dev/null
++++ b/docs/sprint-02/tasks/S2-01.md
+@@ -0,0 +1,27 @@
++# S2-01 · Базовая защита Linux и автоматизация администрирования
++
++**Цель:** Настройте права учебного ресурса и напишите собственный Bash-скрипт проверки HTTP.
++
++**Перед началом:** S1-01 готова; для проверки API требуется рабочая S1-03.
++
++## Порядок работы
++
++1. Составьте матрицу для оператора и гостя.
++2. Настройте учебных пользователей, группу, каталог и файл; проверьте чтение/отказ и запись.
++3. Временно выдайте и отзовите ACL, если среда поддерживает; иначе согласуйте демонстрацию.
++4. Напишите свой check-service.sh: HTTP 200 → 0, другой статус или сбой → ненулевой код и сообщение.
++5. Сохраните linux.md и скрипт, коммит и результаты двух запусков.
++
++## Что сдать
++
++- linux.md: матрица, команды, режим и результаты доступа (разрешено/отказ); ACL либо согласованная демонстрация.
++- check-service.sh: ссылка на собственный скрипт, результат 200 и ошибки с кодами завершения.
++- Ссылка на коммит; не прикладывать секреты.
++
++## Руководства
++
++- [Linux](../guides/LINUX.md)
++- [BASH](../guides/BASH.md)
++- [Варианты](../VARIANTS.md)
++
++Точные индивидуальные параметры и сроки — в YouGile.
+diff --git a/docs/sprint-02/tasks/S2-02.md b/docs/sprint-02/tasks/S2-02.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..935592b1705645cb618a9203e1a2457bbe85cae9
+--- /dev/null
++++ b/docs/sprint-02/tasks/S2-02.md
+@@ -0,0 +1,26 @@
++# S2-02 · Пользователи, роли и привилегии PostgreSQL
++
++**Цель:** Настройте модель читателя и редактора в отдельной схеме своей компании.
++
++**Перед началом:** S1-03 и S2-01 готовы; PostgreSQL работает.
++
++## Порядок работы
++
++1. Запустите prepare-db.py, проверьте таблицу своего варианта.
++2. Создайте роли s2_reader и s2_editor без LOGIN и суперправ.
++3. Разрешите читателю SELECT, редактору SELECT/INSERT/UPDATE; DELETE никому из этих ролей.
++4. Проверьте разрешённые и запрещённые операции с SET ROLE; тестовые изменения откатите.
++5. Сохраните воспроизводимый roles.sql и db.md с матрицей, выводом и коммитом.
++
++## Что сдать
++
++- roles.sql и db.md в GitHub; имя своей схемы и код варианта.
++- Матрица SELECT/INSERT/UPDATE/DELETE для обеих ролей; реальные доказательства чтения, разрешённой записи и отказов.
++- Ссылка на коммит; API health 200 после изменений.
++
++## Руководства
++
++- [POSTGRESQL](../guides/POSTGRESQL.md)
++- [Варианты](../VARIANTS.md)
++
++Точные индивидуальные параметры и сроки — в YouGile.
+diff --git a/docs/sprint-02/tasks/S2-03.md b/docs/sprint-02/tasks/S2-03.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..70922a2430605f2d05f2be1d137286e616aa6e10
+--- /dev/null
++++ b/docs/sprint-02/tasks/S2-03.md
+@@ -0,0 +1,27 @@
++# S2-03 · Сетевая защита: Packet Tracer, VLAN и ACL
++
++**Цель:** Соберите индивидуальную сеть и проверьте ограничения трафика.
++
++**Перед началом:** S2-01/S2-02 — по очереди; Packet Tracer установлен локально.
++
++## Порядок работы
++
++1. Соберите два PC, Switch 2960, Router 1941 и Server по варианту.
++2. Настройте адреса, VLAN, trunk и подинтерфейсы; до ACL проверьте ping и HTTP.
++3. Настройте ACL inbound на клиентском подинтерфейсе: HTTP к серверу разрешён, остальное к серверному сегменту запрещено.
++4. Проверьте оба PC: HTTP работает, ping к серверу запрещён; сохраните конфигурации и .pkt.
++5. Ознакомьтесь с Wireshark по руководству; отдельный захват не обязателен.
++
++## Что сдать
++
++- network.pkt и network.md: топология, адреса, VLAN, ACL.
++- Доказательства ping/HTTP до ACL, HTTP и отказа ping после ACL; show vlan brief, show interfaces trunk, show access-lists (текст/скриншот).
++- Ссылка на коммит с файлами.
++
++## Руководства
++
++- [PACKET_TRACER](../guides/PACKET_TRACER.md)
++- [WIRESHARK](../guides/WIRESHARK.md)
++- [Варианты](../VARIANTS.md)
++
++Точные индивидуальные параметры и сроки — в YouGile.
+diff --git a/docs/sprint-02/templates/REPORT.md b/docs/sprint-02/templates/REPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..48e80782d65cf3dd615a27eb4bac49e73e5f1c1f
+--- /dev/null
++++ b/docs/sprint-02/templates/REPORT.md
+@@ -0,0 +1,17 @@
++# Результат работы S2
++
++Вариант / код:
++
++Цель:
++
++Выполненные команды и изменения:
++
++Ожидаемая политика:
++
++Фактические проверки (разрешено и запрещено):
++
++Файлы и ссылка на коммит:
++
++Вывод:
++
++Не публикуйте секреты. Это необязательный шаблон, сдача по карточке YouGile.
+diff --git a/sprint-02/scripts/prepare-db.py b/sprint-02/scripts/prepare-db.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..538996d4905e3b5d83b1bf7a7404901416af2447
+--- /dev/null
++++ b/sprint-02/scripts/prepare-db.py
+@@ -0,0 +1,17 @@
++#!/usr/bin/env python3
++"""Добавляет только учебные объекты выбранной компании в уже работающую БД."""
++import json, subprocess, sys
++from pathlib import Path
++root=Path(__file__).resolve().parents[2]
++def call(args, **kw):
++    return subprocess.run(['docker','compose',*args],cwd=root,check=True,**kw)
++try:
++    code=call(['exec','-T','app','printenv','UNIT_CODE'],capture_output=True,text=True).stdout.strip()
++    v=next(v for v in json.loads((root/'sprint-02/variants.json').read_text()) if v['unit_code']==code)
++    with (root/'sprint-02/sql'/f"{v['schema']}.sql").open('rb') as f:
++        call(['exec','-T','db','psql','-X','-v','ON_ERROR_STOP=1','-v',f'unit_code={code}','-U','labuser','-d','labdb'],stdin=f)
++    actual=call(['exec','-T','db','psql','-X','-At','-v','ON_ERROR_STOP=1','-U','labuser','-d','labdb','-c',f"SELECT DISTINCT unit_code FROM {v['schema']}.{v['table']} ORDER BY unit_code"],capture_output=True,text=True).stdout.strip()
++    if actual!=code: raise ValueError('Учебные строки не соответствуют текущему варианту; остановитесь и согласуйте с преподавателем.')
++    print(f"Готово: {code}, {v['schema']}.{v['table']}")
++except (StopIteration,ValueError,subprocess.CalledProcessError) as e:
++    print(f'Подготовка не завершена: {e}',file=sys.stderr);sys.exit(1)
+diff --git a/sprint-02/sql/s2_lt.sql b/sprint-02/sql/s2_lt.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..edd0e1d85d43ea1bdac2bfe7e1d32d3ea111c315
+--- /dev/null
++++ b/sprint-02/sql/s2_lt.sql
+@@ -0,0 +1,18 @@
++-- Учебные объекты LogiTrans. Не изменяет public.tickets.
++ BEGIN;
++ CREATE SCHEMA IF NOT EXISTS s2_lt;
++ CREATE TABLE IF NOT EXISTS s2_lt.shipments (
++   id integer PRIMARY KEY,
++   unit_code text NOT NULL,
++   tracking text NOT NULL,
++   destination text NOT NULL,
++   status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed'))
++ );
++ INSERT INTO s2_lt.shipments (id,unit_code,tracking,destination)
++SELECT * FROM (VALUES
++   (1, :'unit_code', 'CARGO-01', 'Склад А'),
++   (2, :'unit_code', 'CARGO-02', 'Склад Б')
++) AS seed(id,unit_code,tracking,destination)
++WHERE NOT EXISTS (SELECT 1 FROM s2_lt.shipments WHERE unit_code <> :'unit_code')
++ON CONFLICT (id) DO NOTHING;
++ COMMIT;
+diff --git a/sprint-02/sql/s2_sp.sql b/sprint-02/sql/s2_sp.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f937ea164116dbb7791ff96ecdbb2e7c84ea0b7
+--- /dev/null
++++ b/sprint-02/sql/s2_sp.sql
+@@ -0,0 +1,18 @@
++-- Учебные объекты ServicePro. Не изменяет public.tickets.
++ BEGIN;
++ CREATE SCHEMA IF NOT EXISTS s2_sp;
++ CREATE TABLE IF NOT EXISTS s2_sp.work_orders (
++   id integer PRIMARY KEY,
++   unit_code text NOT NULL,
++   equipment text NOT NULL,
++   work_type text NOT NULL,
++   status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed'))
++ );
++ INSERT INTO s2_sp.work_orders (id,unit_code,equipment,work_type)
++SELECT * FROM (VALUES
++   (1, :'unit_code', 'EQ-01', 'Диагностика'),
++   (2, :'unit_code', 'EQ-02', 'Обслуживание')
++) AS seed(id,unit_code,equipment,work_type)
++WHERE NOT EXISTS (SELECT 1 FROM s2_sp.work_orders WHERE unit_code <> :'unit_code')
++ON CONFLICT (id) DO NOTHING;
++ COMMIT;
+diff --git a/sprint-02/sql/s2_ts.sql b/sprint-02/sql/s2_ts.sql
+new file mode 100644
+index 0000000000000000000000000000000000000000..d167df0784c72dbf88333210ffbe3866c268f65b
+--- /dev/null
++++ b/sprint-02/sql/s2_ts.sql
+@@ -0,0 +1,18 @@
++-- Учебные объекты TechStore. Не изменяет public.tickets.
++ BEGIN;
++ CREATE SCHEMA IF NOT EXISTS s2_ts;
++ CREATE TABLE IF NOT EXISTS s2_ts.inventory (
++   id integer PRIMARY KEY,
++   unit_code text NOT NULL,
++   sku text NOT NULL,
++   product text NOT NULL,
++   status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed'))
++ );
++ INSERT INTO s2_ts.inventory (id,unit_code,sku,product)
++SELECT * FROM (VALUES
++   (1, :'unit_code', 'SKU-01', 'Клавиатура'),
++   (2, :'unit_code', 'SKU-02', 'Монитор')
++) AS seed(id,unit_code,sku,product)
++WHERE NOT EXISTS (SELECT 1 FROM s2_ts.inventory WHERE unit_code <> :'unit_code')
++ON CONFLICT (id) DO NOTHING;
++ COMMIT;
+diff --git a/sprint-02/variants.json b/sprint-02/variants.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0140c27076accb06edfb73c1b4b7aa57fb71da5
+--- /dev/null
++++ b/sprint-02/variants.json
+@@ -0,0 +1,422 @@
++[
++  {
++    "variant": "1.1",
++    "company": "TechStore",
++    "unit": "Магазин №1",
++    "unit_code": "TS-11",
++    "folder": "variants/techstore/1-1",
++    "company_number": "1",
++    "schema": "s2_ts",
++    "table": "inventory",
++    "object": "Товары",
++    "field1": "sku",
++    "field2": "product",
++    "client_label": "Магазины",
++    "server_label": "Сервер учёта",
++    "vlan_client": 10,
++    "vlan_server": 20,
++    "client_subnet": "10.11.10.0/24",
++    "server_subnet": "10.11.20.0/24",
++    "client_ip": "10.11.10.10",
++    "client2_ip": "10.11.10.11",
++    "server_ip": "10.11.20.10",
++    "client_gateway": "10.11.10.1",
++    "server_gateway": "10.11.20.1",
++    "client_port": "Fa0/1",
++    "client2_port": "Fa0/3",
++    "server_port": "Fa0/5",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/TS-11"
++  },
++  {
++    "variant": "1.2",
++    "company": "TechStore",
++    "unit": "Магазин №2",
++    "unit_code": "TS-12",
++    "folder": "variants/techstore/1-2",
++    "company_number": "1",
++    "schema": "s2_ts",
++    "table": "inventory",
++    "object": "Товары",
++    "field1": "sku",
++    "field2": "product",
++    "client_label": "Магазины",
++    "server_label": "Сервер учёта",
++    "vlan_client": 10,
++    "vlan_server": 20,
++    "client_subnet": "10.12.10.0/24",
++    "server_subnet": "10.12.20.0/24",
++    "client_ip": "10.12.10.10",
++    "client2_ip": "10.12.10.11",
++    "server_ip": "10.12.20.10",
++    "client_gateway": "10.12.10.1",
++    "server_gateway": "10.12.20.1",
++    "client_port": "Fa0/1",
++    "client2_port": "Fa0/3",
++    "server_port": "Fa0/5",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/TS-12"
++  },
++  {
++    "variant": "1.3",
++    "company": "TechStore",
++    "unit": "Магазин №3",
++    "unit_code": "TS-13",
++    "folder": "variants/techstore/1-3",
++    "company_number": "1",
++    "schema": "s2_ts",
++    "table": "inventory",
++    "object": "Товары",
++    "field1": "sku",
++    "field2": "product",
++    "client_label": "Магазины",
++    "server_label": "Сервер учёта",
++    "vlan_client": 10,
++    "vlan_server": 20,
++    "client_subnet": "10.13.10.0/24",
++    "server_subnet": "10.13.20.0/24",
++    "client_ip": "10.13.10.10",
++    "client2_ip": "10.13.10.11",
++    "server_ip": "10.13.20.10",
++    "client_gateway": "10.13.10.1",
++    "server_gateway": "10.13.20.1",
++    "client_port": "Fa0/1",
++    "client2_port": "Fa0/3",
++    "server_port": "Fa0/5",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/TS-13"
++  },
++  {
++    "variant": "1.4",
++    "company": "TechStore",
++    "unit": "Магазин №4",
++    "unit_code": "TS-14",
++    "folder": "variants/techstore/1-4",
++    "company_number": "1",
++    "schema": "s2_ts",
++    "table": "inventory",
++    "object": "Товары",
++    "field1": "sku",
++    "field2": "product",
++    "client_label": "Магазины",
++    "server_label": "Сервер учёта",
++    "vlan_client": 10,
++    "vlan_server": 20,
++    "client_subnet": "10.14.10.0/24",
++    "server_subnet": "10.14.20.0/24",
++    "client_ip": "10.14.10.10",
++    "client2_ip": "10.14.10.11",
++    "server_ip": "10.14.20.10",
++    "client_gateway": "10.14.10.1",
++    "server_gateway": "10.14.20.1",
++    "client_port": "Fa0/1",
++    "client2_port": "Fa0/3",
++    "server_port": "Fa0/5",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/TS-14"
++  },
++  {
++    "variant": "2.1",
++    "company": "LogiTrans",
++    "unit": "Склад №1",
++    "unit_code": "LT-21",
++    "folder": "variants/logitrans/2-1",
++    "company_number": "2",
++    "schema": "s2_lt",
++    "table": "shipments",
++    "object": "Отправления",
++    "field1": "tracking",
++    "field2": "destination",
++    "client_label": "Диспетчеры",
++    "server_label": "Сервер логистики",
++    "vlan_client": 30,
++    "vlan_server": 40,
++    "client_subnet": "10.21.30.0/24",
++    "server_subnet": "10.21.40.0/24",
++    "client_ip": "10.21.30.10",
++    "client2_ip": "10.21.30.11",
++    "server_ip": "10.21.40.10",
++    "client_gateway": "10.21.30.1",
++    "server_gateway": "10.21.40.1",
++    "client_port": "Fa0/2",
++    "client2_port": "Fa0/4",
++    "server_port": "Fa0/6",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/LT-21"
++  },
++  {
++    "variant": "2.2",
++    "company": "LogiTrans",
++    "unit": "Склад №2",
++    "unit_code": "LT-22",
++    "folder": "variants/logitrans/2-2",
++    "company_number": "2",
++    "schema": "s2_lt",
++    "table": "shipments",
++    "object": "Отправления",
++    "field1": "tracking",
++    "field2": "destination",
++    "client_label": "Диспетчеры",
++    "server_label": "Сервер логистики",
++    "vlan_client": 30,
++    "vlan_server": 40,
++    "client_subnet": "10.22.30.0/24",
++    "server_subnet": "10.22.40.0/24",
++    "client_ip": "10.22.30.10",
++    "client2_ip": "10.22.30.11",
++    "server_ip": "10.22.40.10",
++    "client_gateway": "10.22.30.1",
++    "server_gateway": "10.22.40.1",
++    "client_port": "Fa0/2",
++    "client2_port": "Fa0/4",
++    "server_port": "Fa0/6",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/LT-22"
++  },
++  {
++    "variant": "2.3",
++    "company": "LogiTrans",
++    "unit": "Склад №3",
++    "unit_code": "LT-23",
++    "folder": "variants/logitrans/2-3",
++    "company_number": "2",
++    "schema": "s2_lt",
++    "table": "shipments",
++    "object": "Отправления",
++    "field1": "tracking",
++    "field2": "destination",
++    "client_label": "Диспетчеры",
++    "server_label": "Сервер логистики",
++    "vlan_client": 30,
++    "vlan_server": 40,
++    "client_subnet": "10.23.30.0/24",
++    "server_subnet": "10.23.40.0/24",
++    "client_ip": "10.23.30.10",
++    "client2_ip": "10.23.30.11",
++    "server_ip": "10.23.40.10",
++    "client_gateway": "10.23.30.1",
++    "server_gateway": "10.23.40.1",
++    "client_port": "Fa0/2",
++    "client2_port": "Fa0/4",
++    "server_port": "Fa0/6",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/LT-23"
++  },
++  {
++    "variant": "2.4",
++    "company": "LogiTrans",
++    "unit": "Склад №4",
++    "unit_code": "LT-24",
++    "folder": "variants/logitrans/2-4",
++    "company_number": "2",
++    "schema": "s2_lt",
++    "table": "shipments",
++    "object": "Отправления",
++    "field1": "tracking",
++    "field2": "destination",
++    "client_label": "Диспетчеры",
++    "server_label": "Сервер логистики",
++    "vlan_client": 30,
++    "vlan_server": 40,
++    "client_subnet": "10.24.30.0/24",
++    "server_subnet": "10.24.40.0/24",
++    "client_ip": "10.24.30.10",
++    "client2_ip": "10.24.30.11",
++    "server_ip": "10.24.40.10",
++    "client_gateway": "10.24.30.1",
++    "server_gateway": "10.24.40.1",
++    "client_port": "Fa0/2",
++    "client2_port": "Fa0/4",
++    "server_port": "Fa0/6",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/LT-24"
++  },
++  {
++    "variant": "2.5",
++    "company": "LogiTrans",
++    "unit": "Склад №5",
++    "unit_code": "LT-25",
++    "folder": "variants/logitrans/2-5",
++    "company_number": "2",
++    "schema": "s2_lt",
++    "table": "shipments",
++    "object": "Отправления",
++    "field1": "tracking",
++    "field2": "destination",
++    "client_label": "Диспетчеры",
++    "server_label": "Сервер логистики",
++    "vlan_client": 30,
++    "vlan_server": 40,
++    "client_subnet": "10.25.30.0/24",
++    "server_subnet": "10.25.40.0/24",
++    "client_ip": "10.25.30.10",
++    "client2_ip": "10.25.30.11",
++    "server_ip": "10.25.40.10",
++    "client_gateway": "10.25.30.1",
++    "server_gateway": "10.25.40.1",
++    "client_port": "Fa0/2",
++    "client2_port": "Fa0/4",
++    "server_port": "Fa0/6",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/LT-25"
++  },
++  {
++    "variant": "3.1",
++    "company": "ServicePro",
++    "unit": "Сервисный участок №1",
++    "unit_code": "SP-31",
++    "folder": "variants/servicepro/3-1",
++    "company_number": "3",
++    "schema": "s2_sp",
++    "table": "work_orders",
++    "object": "Сервисные работы",
++    "field1": "equipment",
++    "field2": "work_type",
++    "client_label": "Инженеры",
++    "server_label": "Сервер обслуживания",
++    "vlan_client": 50,
++    "vlan_server": 60,
++    "client_subnet": "10.31.50.0/24",
++    "server_subnet": "10.31.60.0/24",
++    "client_ip": "10.31.50.10",
++    "client2_ip": "10.31.50.11",
++    "server_ip": "10.31.60.10",
++    "client_gateway": "10.31.50.1",
++    "server_gateway": "10.31.60.1",
++    "client_port": "Fa0/3",
++    "client2_port": "Fa0/5",
++    "server_port": "Fa0/7",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/SP-31"
++  },
++  {
++    "variant": "3.2",
++    "company": "ServicePro",
++    "unit": "Сервисный участок №2",
++    "unit_code": "SP-32",
++    "folder": "variants/servicepro/3-2",
++    "company_number": "3",
++    "schema": "s2_sp",
++    "table": "work_orders",
++    "object": "Сервисные работы",
++    "field1": "equipment",
++    "field2": "work_type",
++    "client_label": "Инженеры",
++    "server_label": "Сервер обслуживания",
++    "vlan_client": 50,
++    "vlan_server": 60,
++    "client_subnet": "10.32.50.0/24",
++    "server_subnet": "10.32.60.0/24",
++    "client_ip": "10.32.50.10",
++    "client2_ip": "10.32.50.11",
++    "server_ip": "10.32.60.10",
++    "client_gateway": "10.32.50.1",
++    "server_gateway": "10.32.60.1",
++    "client_port": "Fa0/3",
++    "client2_port": "Fa0/5",
++    "server_port": "Fa0/7",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/SP-32"
++  },
++  {
++    "variant": "3.3",
++    "company": "ServicePro",
++    "unit": "Сервисный участок №3",
++    "unit_code": "SP-33",
++    "folder": "variants/servicepro/3-3",
++    "company_number": "3",
++    "schema": "s2_sp",
++    "table": "work_orders",
++    "object": "Сервисные работы",
++    "field1": "equipment",
++    "field2": "work_type",
++    "client_label": "Инженеры",
++    "server_label": "Сервер обслуживания",
++    "vlan_client": 50,
++    "vlan_server": 60,
++    "client_subnet": "10.33.50.0/24",
++    "server_subnet": "10.33.60.0/24",
++    "client_ip": "10.33.50.10",
++    "client2_ip": "10.33.50.11",
++    "server_ip": "10.33.60.10",
++    "client_gateway": "10.33.50.1",
++    "server_gateway": "10.33.60.1",
++    "client_port": "Fa0/3",
++    "client2_port": "Fa0/5",
++    "server_port": "Fa0/7",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/SP-33"
++  },
++  {
++    "variant": "3.4",
++    "company": "ServicePro",
++    "unit": "Сервисный участок №4",
++    "unit_code": "SP-34",
++    "folder": "variants/servicepro/3-4",
++    "company_number": "3",
++    "schema": "s2_sp",
++    "table": "work_orders",
++    "object": "Сервисные работы",
++    "field1": "equipment",
++    "field2": "work_type",
++    "client_label": "Инженеры",
++    "server_label": "Сервер обслуживания",
++    "vlan_client": 50,
++    "vlan_server": 60,
++    "client_subnet": "10.34.50.0/24",
++    "server_subnet": "10.34.60.0/24",
++    "client_ip": "10.34.50.10",
++    "client2_ip": "10.34.50.11",
++    "server_ip": "10.34.60.10",
++    "client_gateway": "10.34.50.1",
++    "server_gateway": "10.34.60.1",
++    "client_port": "Fa0/3",
++    "client2_port": "Fa0/5",
++    "server_port": "Fa0/7",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/SP-34"
++  },
++  {
++    "variant": "3.5",
++    "company": "ServicePro",
++    "unit": "Сервисный участок №5",
++    "unit_code": "SP-35",
++    "folder": "variants/servicepro/3-5",
++    "company_number": "3",
++    "schema": "s2_sp",
++    "table": "work_orders",
++    "object": "Сервисные работы",
++    "field1": "equipment",
++    "field2": "work_type",
++    "client_label": "Инженеры",
++    "server_label": "Сервер обслуживания",
++    "vlan_client": 50,
++    "vlan_server": 60,
++    "client_subnet": "10.35.50.0/24",
++    "server_subnet": "10.35.60.0/24",
++    "client_ip": "10.35.50.10",
++    "client2_ip": "10.35.50.11",
++    "server_ip": "10.35.60.10",
++    "client_gateway": "10.35.50.1",
++    "server_gateway": "10.35.60.1",
++    "client_port": "Fa0/3",
++    "client2_port": "Fa0/5",
++    "server_port": "Fa0/7",
++    "trunk": "Gi0/1",
++    "router": "Gi0/0",
++    "work": "work/sprint-02/SP-35"
++  }
++]
