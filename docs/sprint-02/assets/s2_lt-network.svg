@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">LogiTrans: два сегмента и контроль доступа</text>
+<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
+<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
+<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Диспетчеры</text>
+<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/2 · PC2 Fa0/4</text>
+<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 30</text>
+<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
+<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
+<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер логистики</text>
+<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/6</text>
+<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 40</text>
+<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
+<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
+<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
