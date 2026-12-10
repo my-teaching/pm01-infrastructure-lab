@@ -1,0 +1,1550 @@
+diff --git a/docs/sprint-02/VARIANTS.md b/docs/sprint-02/VARIANTS.md
+index 5e451656adcc6a7b5f3a08afec08dfbf57b78c61..c3bdb2d765e1e4a7948257834984210ccbce0329 100644
+--- a/docs/sprint-02/VARIANTS.md
++++ b/docs/sprint-02/VARIANTS.md
+@@ -1,22 +1,77 @@
+ # Варианты второго спринта
+ 
+-Маска всех сетей 255.255.255.0. Trunk: Gi0/1 на 2960 → Gi0/0 на 1941. Все три компании имеют одинаковую сложность. TS-15 резервный и не используется.
+-
+-| Вариант | Код | БД | VLAN | PC1 / PC2 | Server | Шлюзы | Порты PC1 / PC2 / Server |
+-|---|---|---|---|---|---|---|---|
+-| 1.1 | TS-11 | `s2_ts.inventory` | 10/20 | 10.11.10.10 / 10.11.10.11 | 10.11.20.10 | 10.11.10.1 / 10.11.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
+-| 1.2 | TS-12 | `s2_ts.inventory` | 10/20 | 10.12.10.10 / 10.12.10.11 | 10.12.20.10 | 10.12.10.1 / 10.12.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
+-| 1.3 | TS-13 | `s2_ts.inventory` | 10/20 | 10.13.10.10 / 10.13.10.11 | 10.13.20.10 | 10.13.10.1 / 10.13.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
+-| 1.4 | TS-14 | `s2_ts.inventory` | 10/20 | 10.14.10.10 / 10.14.10.11 | 10.14.20.10 | 10.14.10.1 / 10.14.20.1 | Fa0/1 / Fa0/3 / Fa0/5 |
+-| 2.1 | LT-21 | `s2_lt.shipments` | 30/40 | 10.21.30.10 / 10.21.30.11 | 10.21.40.10 | 10.21.30.1 / 10.21.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
+-| 2.2 | LT-22 | `s2_lt.shipments` | 30/40 | 10.22.30.10 / 10.22.30.11 | 10.22.40.10 | 10.22.30.1 / 10.22.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
+-| 2.3 | LT-23 | `s2_lt.shipments` | 30/40 | 10.23.30.10 / 10.23.30.11 | 10.23.40.10 | 10.23.30.1 / 10.23.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
+-| 2.4 | LT-24 | `s2_lt.shipments` | 30/40 | 10.24.30.10 / 10.24.30.11 | 10.24.40.10 | 10.24.30.1 / 10.24.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
+-| 2.5 | LT-25 | `s2_lt.shipments` | 30/40 | 10.25.30.10 / 10.25.30.11 | 10.25.40.10 | 10.25.30.1 / 10.25.40.1 | Fa0/2 / Fa0/4 / Fa0/6 |
+-| 3.1 | SP-31 | `s2_sp.work_orders` | 50/60 | 10.31.50.10 / 10.31.50.11 | 10.31.60.10 | 10.31.50.1 / 10.31.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
+-| 3.2 | SP-32 | `s2_sp.work_orders` | 50/60 | 10.32.50.10 / 10.32.50.11 | 10.32.60.10 | 10.32.50.1 / 10.32.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
+-| 3.3 | SP-33 | `s2_sp.work_orders` | 50/60 | 10.33.50.10 / 10.33.50.11 | 10.33.60.10 | 10.33.50.1 / 10.33.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
+-| 3.4 | SP-34 | `s2_sp.work_orders` | 50/60 | 10.34.50.10 / 10.34.50.11 | 10.34.60.10 | 10.34.50.1 / 10.34.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
+-| 3.5 | SP-35 | `s2_sp.work_orders` | 50/60 | 10.35.50.10 / 10.35.50.11 | 10.35.60.10 | 10.35.50.1 / 10.35.60.1 | Fa0/3 / Fa0/5 / Fa0/7 |
+-
+-Машиночитаемые параметры: [variants.json](../../sprint-02/variants.json).
++БД и коды подразделений прежние. Для S2-03 действуют три топологии (редакция 2); маска всех подсетей 255.255.255.0 (/24). Шлюзы — адреса .1 в соответствующей подсети. TS-15 резервный и не используется. Если вы уже начали первоначальную S2-03, согласуйте прежний вариант с преподавателем; не переделывайте его без согласования.
++
++## PostgreSQL
++
++| Вариант | Код | БД |
++|---|---|---|
++| 1.1 | TS-11 | `s2_ts.inventory` |
++| 1.2 | TS-12 | `s2_ts.inventory` |
++| 1.3 | TS-13 | `s2_ts.inventory` |
++| 1.4 | TS-14 | `s2_ts.inventory` |
++| 2.1 | LT-21 | `s2_lt.shipments` |
++| 2.2 | LT-22 | `s2_lt.shipments` |
++| 2.3 | LT-23 | `s2_lt.shipments` |
++| 2.4 | LT-24 | `s2_lt.shipments` |
++| 2.5 | LT-25 | `s2_lt.shipments` |
++| 3.1 | SP-31 | `s2_sp.work_orders` |
++| 3.2 | SP-32 | `s2_sp.work_orders` |
++| 3.3 | SP-33 | `s2_sp.work_orders` |
++| 3.4 | SP-34 | `s2_sp.work_orders` |
++| 3.5 | SP-35 | `s2_sp.work_orders` |
++
++## TechStore
++
++[Магазин: кассы, администрация, серверная](assets/s2_ts-network.svg). Разделение ролей: кассир и администратор имеют разные разрешения.
++
++Порты: PC-CASH Fa0 ↔ SW1 Fa0/1 (VLAN 10); PC-ADMIN Fa0 ↔ SW1 Fa0/3 (VLAN 20); SRV Fa0 ↔ SW1 Fa0/5 (VLAN 30).
++
++Trunk: SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30).
++
++| Вариант / код | PC-CASH | PC-ADMIN | SRV |
++|---|---|---|---|
++| 1.1 / TS-11 | 10.11.10.10 / 10.11.10.1 | 10.11.20.10 / 10.11.20.1 | 10.11.30.10 / 10.11.30.1 |
++| 1.2 / TS-12 | 10.12.10.10 / 10.12.10.1 | 10.12.20.10 / 10.12.20.1 | 10.12.30.10 / 10.12.30.1 |
++| 1.3 / TS-13 | 10.13.10.10 / 10.13.10.1 | 10.13.20.10 / 10.13.20.1 | 10.13.30.10 / 10.13.30.1 |
++| 1.4 / TS-14 | 10.14.10.10 / 10.14.10.1 | 10.14.20.10 / 10.14.20.1 | 10.14.30.10 / 10.14.30.1 |
++
++В таблице: IP устройства / шлюз. Интерфейсы R1: Gi0/0.10, Gi0/0.20, Gi0/0.30.
++
++## LogiTrans
++
++[Склад и диспетчерская: два коммутатора](assets/s2_lt-network.svg). Одна клиентская VLAN на двух коммутаторах, два trunk-соединения.
++
++Порты: PC-WH Fa0 ↔ SW1 Fa0/2 (VLAN 30); PC-DISP Fa0 ↔ SW2 Fa0/4 (VLAN 30); SRV Fa0 ↔ SW2 Fa0/6 (VLAN 40).
++
++Trunk: SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40); SW2 Gi0/1 ↔ R1 Gi0/0 (30,40).
++
++| Вариант / код | PC-WH | PC-DISP | SRV |
++|---|---|---|---|
++| 2.1 / LT-21 | 10.21.30.10 / 10.21.30.1 | 10.21.30.11 / 10.21.30.1 | 10.21.40.10 / 10.21.40.1 |
++| 2.2 / LT-22 | 10.22.30.10 / 10.22.30.1 | 10.22.30.11 / 10.22.30.1 | 10.22.40.10 / 10.22.40.1 |
++| 2.3 / LT-23 | 10.23.30.10 / 10.23.30.1 | 10.23.30.11 / 10.23.30.1 | 10.23.40.10 / 10.23.40.1 |
++| 2.4 / LT-24 | 10.24.30.10 / 10.24.30.1 | 10.24.30.11 / 10.24.30.1 | 10.24.40.10 / 10.24.40.1 |
++| 2.5 / LT-25 | 10.25.30.10 / 10.25.30.1 | 10.25.30.11 / 10.25.30.1 | 10.25.40.10 / 10.25.40.1 |
++
++В таблице: IP устройства / шлюз. Интерфейсы R1: Gi0/0.30, Gi0/0.40.
++
++## ServicePro
++
++[Сервис: инженерная сеть и гостевой интерфейс](assets/s2_sp-network.svg). Разграничение доверенного и гостевого сегментов: отдельный L3-интерфейс.
++
++Порты: PC-ENG1 Fa0 ↔ SW1 Fa0/3 (VLAN 50); PC-ENG2 Fa0 ↔ SW1 Fa0/5 (VLAN 50); SRV Fa0 ↔ SW1 Fa0/7 (VLAN 60); PC-GUEST Fa0 ↔ R1 Gi0/1 (отдельная подсеть, без VLAN).
++
++Trunk: SW1 Gi0/1 ↔ R1 Gi0/0 (50,60).
++
++| Вариант / код | PC-ENG1 | PC-ENG2 | SRV | PC-GUEST |
++|---|---|---|---|---|
++| 3.1 / SP-31 | 10.31.50.10 / 10.31.50.1 | 10.31.50.11 / 10.31.50.1 | 10.31.60.10 / 10.31.60.1 | 10.31.70.10 / 10.31.70.1 |
++| 3.2 / SP-32 | 10.32.50.10 / 10.32.50.1 | 10.32.50.11 / 10.32.50.1 | 10.32.60.10 / 10.32.60.1 | 10.32.70.10 / 10.32.70.1 |
++| 3.3 / SP-33 | 10.33.50.10 / 10.33.50.1 | 10.33.50.11 / 10.33.50.1 | 10.33.60.10 / 10.33.60.1 | 10.33.70.10 / 10.33.70.1 |
++| 3.4 / SP-34 | 10.34.50.10 / 10.34.50.1 | 10.34.50.11 / 10.34.50.1 | 10.34.60.10 / 10.34.60.1 | 10.34.70.10 / 10.34.70.1 |
++| 3.5 / SP-35 | 10.35.50.10 / 10.35.50.1 | 10.35.50.11 / 10.35.50.1 | 10.35.60.10 / 10.35.60.1 | 10.35.70.10 / 10.35.70.1 |
++
++В таблице: IP устройства / шлюз. Интерфейсы R1: Gi0/0.50, Gi0/0.60, Gi0/1.
++
++[Машиночитаемые параметры](../../sprint-02/variants.json). [Задание](tasks/S2-03.md).
+diff --git a/docs/sprint-02/assets/s2_lt-network.svg b/docs/sprint-02/assets/s2_lt-network.svg
+index 17430749b5dc05d2815839c6538b565b1c240aba..1f38c5e1f66cbbabb0bc7908a45a9f1eb48ab44a 100644
+--- a/docs/sprint-02/assets/s2_lt-network.svg
++++ b/docs/sprint-02/assets/s2_lt-network.svg
+@@ -1,19 +1,40 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+-<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+-<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+-<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">LogiTrans: два сегмента и контроль доступа</text>
+-<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
+-<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Диспетчеры</text>
+-<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/2 · PC2 Fa0/4</text>
+-<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 30</text>
+-<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
+-<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
+-<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер логистики</text>
+-<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/6</text>
+-<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 40</text>
+-<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
+-<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
+-<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img"><title>LogiTrans: Склад и диспетчерская: два коммутатора</title>
++<rect x="0" y="0" width="1000" height="620" rx="0" fill="#f4faf7" stroke="#f4faf7" stroke-width="2"/>
++<rect x="0" y="0" width="1000" height="100" rx="0" fill="#163E32" stroke="#163E32" stroke-width="2"/>
++<text x="35" y="38" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#ffffff">LogiTrans</text>
++<text x="35" y="70" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#9CE1BE">Склад и диспетчерская: два коммутатора</text>
++<text x="965" y="38" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#9CE1BE">S2-03 / ред. 2</text>
++<rect x="90" y="140" width="225" height="70" rx="12" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
++<text x="202.5" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2563a6">PC-WH</text>
++<text x="202.5" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">VLAN 30 · склад</text>
++<rect x="430" y="140" width="225" height="70" rx="12" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
++<text x="542.5" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2563a6">PC-DISP</text>
++<text x="542.5" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">VLAN 30 · диспетчер</text>
++<rect x="690" y="140" width="220" height="70" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="800.0" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SRV</text>
++<text x="800.0" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">VLAN 40 · HTTP</text>
++<polyline points="202,210 202,300" fill="none" stroke="#2563a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="253" y="260" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">Fa0/2</text>
++<polyline points="542,210 542,268 580,268 580,300" fill="none" stroke="#2563a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="568" y="248" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">Fa0/4</text>
++<polyline points="800,210 800,268 720,268 720,300" fill="none" stroke="#277a53" stroke-width="3" stroke-linejoin="round"/>
++<text x="770" y="248" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Fa0/6</text>
++<rect x="90" y="300" width="225" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="202.5" y="325" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SW1 · 2960</text>
++<text x="202.5" y="346" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Склад</text>
++<rect x="535" y="300" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="650.0" y="325" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SW2 · 2960</text>
++<text x="650.0" y="346" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Диспетчерская</text>
++<polyline points="315,332 535,332" fill="none" stroke="#277a53" stroke-width="5" stroke-linejoin="round"/>
++<text x="425" y="306" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">Gi0/1 ↔ Gi0/2</text>
++<text x="425" y="322" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">trunk 30,40</text>
++<polyline points="650,365 650,438" fill="none" stroke="#277a53" stroke-width="5" stroke-linejoin="round"/>
++<text x="785" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">Gi0/1 ↔ Gi0/0</text>
++<text x="785" y="410" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">trunk 30,40</text>
++<rect x="535" y="438" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="650.0" y="463" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">R1 · 1941</text>
++<text x="650.0" y="484" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL IN: .30</text>
++<rect x="25" y="540" width="950" height="58" rx="12" fill="#e1f1e8" stroke="#d0e7dc" stroke-width="2"/>
++<text x="500" y="562" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#277a53">IP-адреса / маски / шлюзы — по индивидуальной строке VARIANTS.md</text>
++<text x="500" y="584" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL — на входе R1; проверки до и после — в S2-03.md</text>
++</svg>
+diff --git a/docs/sprint-02/assets/s2_sp-network.svg b/docs/sprint-02/assets/s2_sp-network.svg
+index 040def725b13c58b8324b0dcc65a31bbf8035057..69e83b5237be6de528934c7a942c75d7f92b9659 100644
+--- a/docs/sprint-02/assets/s2_sp-network.svg
++++ b/docs/sprint-02/assets/s2_sp-network.svg
+@@ -1,19 +1,40 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+-<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+-<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+-<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">ServicePro: два сегмента и контроль доступа</text>
+-<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
+-<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Инженеры</text>
+-<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/3 · PC2 Fa0/5</text>
+-<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 50</text>
+-<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
+-<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
+-<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер обслуживания</text>
+-<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/7</text>
+-<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 60</text>
+-<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
+-<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
+-<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img"><title>ServicePro: Сервис: инженерная сеть и гостевой интерфейс</title>
++<rect x="0" y="0" width="1000" height="620" rx="0" fill="#f4faf7" stroke="#f4faf7" stroke-width="2"/>
++<rect x="0" y="0" width="1000" height="100" rx="0" fill="#163E32" stroke="#163E32" stroke-width="2"/>
++<text x="35" y="38" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#ffffff">ServicePro</text>
++<text x="35" y="70" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#9CE1BE">Сервис: инженерная сеть и гостевой интерфейс</text>
++<text x="965" y="38" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#9CE1BE">S2-03 / ред. 2</text>
++<rect x="45" y="140" width="205" height="70" rx="12" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
++<text x="147.5" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2563a6">PC-ENG1</text>
++<text x="147.5" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">VLAN 50 · инженер</text>
++<polyline points="147,210 147,270 300,270 300,300" fill="none" stroke="#2563a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="147" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">Fa0/3</text>
++<rect x="280" y="140" width="205" height="70" rx="12" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
++<text x="382.5" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2563a6">PC-ENG2</text>
++<text x="382.5" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">VLAN 50 · инженер</text>
++<polyline points="382,210 382,300" fill="none" stroke="#2563a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="382" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">Fa0/5</text>
++<rect x="515" y="140" width="205" height="70" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="617.5" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SRV</text>
++<text x="617.5" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">VLAN 60 · HTTP</text>
++<polyline points="617,210 617,270 460,270 460,300" fill="none" stroke="#277a53" stroke-width="3" stroke-linejoin="round"/>
++<text x="617" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Fa0/7</text>
++<rect x="265" y="300" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="380.0" y="325" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SW1 · 2960</text>
++<text x="380.0" y="346" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Access: VLAN 50 / 60</text>
++<polyline points="380,365 380,438" fill="none" stroke="#277a53" stroke-width="5" stroke-linejoin="round"/>
++<text x="515" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">Gi0/1 ↔ Gi0/0</text>
++<text x="515" y="410" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">trunk 50,60</text>
++<rect x="265" y="438" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="380.0" y="463" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">R1 · 1941</text>
++<text x="380.0" y="484" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL IN: .50 и Gi0/1</text>
++<rect x="735" y="438" width="225" height="65" rx="12" fill="#ffffff" stroke="#a85b10" stroke-width="2"/>
++<text x="847.5" y="463" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#a85b10">PC-GUEST</text>
++<text x="847.5" y="484" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#a85b10">Подсеть 70 · без VLAN</text>
++<polyline points="495,470 735,470" fill="none" stroke="#a85b10" stroke-width="4" stroke-linejoin="round"/>
++<text x="615" y="457" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#a85b10">Gi0/1 ↔ Fa0</text>
++<text x="615" y="494" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#a85b10">Cross-Over / Auto</text>
++<rect x="25" y="540" width="950" height="58" rx="12" fill="#e1f1e8" stroke="#d0e7dc" stroke-width="2"/>
++<text x="500" y="562" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#277a53">IP-адреса / маски / шлюзы — по индивидуальной строке VARIANTS.md</text>
++<text x="500" y="584" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL — на входе R1; проверки до и после — в S2-03.md</text>
++</svg>
+diff --git a/docs/sprint-02/assets/s2_ts-network.svg b/docs/sprint-02/assets/s2_ts-network.svg
+index d35fde2405b215723419ad341f4b39ef7cbca7aa..5400566a64efae339ce26011117fc32e15518960 100644
+--- a/docs/sprint-02/assets/s2_ts-network.svg
++++ b/docs/sprint-02/assets/s2_ts-network.svg
+@@ -1,19 +1,34 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+-<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+-<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+-<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">TechStore: два сегмента и контроль доступа</text>
+-<path d="M270 128 L375 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M730 128 L625 165" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<path d="M500 240 L500 290" stroke="#4c7160" stroke-width="3" fill="none"/>
+-<text x="500.0" y="255.0" font-family="Arial" font-size="15" text-anchor="middle" fill="#385647">802.1Q</text>
+-<rect x="20" y="75" width="250" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="145.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Магазины</text>
+-<text x="145.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">PC1 Fa0/1 · PC2 Fa0/3</text>
+-<text x="145.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 10</text>
+-<rect x="375" y="135" width="250" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="167" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Switch 2960</text>
+-<text x="500.0" y="193" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Access / trunk</text>
+-<rect x="730" y="75" width="250" height="105" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="855.0" y="107" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Сервер учёта</text>
+-<text x="855.0" y="133" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Server Fa0/5</text>
+-<text x="855.0" y="153" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">VLAN 20</text>
+-<rect x="375" y="290" width="250" height="80" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="322" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Router 1941</text>
+-<text x="500.0" y="348" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Gi0/0 · ACL inbound</text>
+-<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">HTTP разрешён между сегментами; ICMP и остальные обращения к серверу запрещены.</text></svg>
++<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img"><title>TechStore: Магазин: кассы, администрация, серверная</title>
++<rect x="0" y="0" width="1000" height="620" rx="0" fill="#f4faf7" stroke="#f4faf7" stroke-width="2"/>
++<rect x="0" y="0" width="1000" height="100" rx="0" fill="#163E32" stroke="#163E32" stroke-width="2"/>
++<text x="35" y="38" font-family="Arial, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#ffffff">TechStore</text>
++<text x="35" y="70" font-family="Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#9CE1BE">Магазин: кассы, администрация, серверная</text>
++<text x="965" y="38" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="end" fill="#9CE1BE">S2-03 / ред. 2</text>
++<rect x="70" y="140" width="220" height="70" rx="12" fill="#ffffff" stroke="#2563a6" stroke-width="2"/>
++<text x="180.0" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#2563a6">PC-CASH</text>
++<text x="180.0" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">VLAN 10 · кассир</text>
++<polyline points="180,210 180,270 420,270 420,300" fill="none" stroke="#2563a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="180" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#2563a6">Fa0/1</text>
++<rect x="390" y="140" width="220" height="70" rx="12" fill="#ffffff" stroke="#7654a6" stroke-width="2"/>
++<text x="500.0" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#7654a6">PC-ADMIN</text>
++<text x="500.0" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#7654a6">VLAN 20 · менеджер</text>
++<polyline points="500,210 500,300" fill="none" stroke="#7654a6" stroke-width="3" stroke-linejoin="round"/>
++<text x="500" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#7654a6">Fa0/3</text>
++<rect x="710" y="140" width="220" height="70" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="820.0" y="165" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SRV</text>
++<text x="820.0" y="186" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">VLAN 30 · HTTP</text>
++<polyline points="820,210 820,270 580,270 580,300" fill="none" stroke="#277a53" stroke-width="3" stroke-linejoin="round"/>
++<text x="820" y="244" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Fa0/5</text>
++<rect x="385" y="300" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="500.0" y="325" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">SW1 · 2960</text>
++<text x="500.0" y="346" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">Access: VLAN 10 / 20 / 30</text>
++<polyline points="500,365 500,438" fill="none" stroke="#277a53" stroke-width="5" stroke-linejoin="round"/>
++<text x="615" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">Gi0/1 ↔ Gi0/0</text>
++<text x="615" y="410" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#47655a">trunk 10,20,30</text>
++<rect x="385" y="438" width="230" height="65" rx="12" fill="#ffffff" stroke="#277a53" stroke-width="2"/>
++<text x="500.0" y="463" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="#277a53">R1 · 1941</text>
++<text x="500.0" y="484" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL IN: .10 и .20</text>
++<rect x="25" y="540" width="950" height="58" rx="12" fill="#e1f1e8" stroke="#d0e7dc" stroke-width="2"/>
++<text x="500" y="562" font-family="Arial, sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#277a53">IP-адреса / маски / шлюзы — по индивидуальной строке VARIANTS.md</text>
++<text x="500" y="584" font-family="Arial, sans-serif" font-size="14" font-weight="normal" text-anchor="middle" fill="#277a53">ACL — на входе R1; проверки до и после — в S2-03.md</text>
++</svg>
+diff --git a/docs/sprint-02/guides/PACKET_TRACER.md b/docs/sprint-02/guides/PACKET_TRACER.md
+index 8159dee2f11f10117db57f2eff960c52bc4e9dcb..b02df22a2eff58a1f3a85d75c47ba1ff08eee22f 100644
+--- a/docs/sprint-02/guides/PACKET_TRACER.md
++++ b/docs/sprint-02/guides/PACKET_TRACER.md
+@@ -1,14 +1,51 @@
+ # Packet Tracer: VLAN, маршрутизация и ACL
+ 
+-Программа устанавливается на локальный компьютер, не в Codespaces. Официальный ресурс: https://www.netacad.com/resources/lab-downloads . Используйте доступную преподавателю версию 8.2.x или совместимую актуальную; старую сборку скачивайте только из официального источника, если она доступна. Войдите в учебный аккаунт Cisco при необходимости.
++Работайте локально, не в Codespaces. Официальный ресурс: https://www.netacad.com/resources/lab-downloads . Используйте доступную преподавателю совместимую версию Packet Tracer. Файл `.pkt` создаётся вручную; SVG — схема, не готовый проект. Симулятор не подключён к реальной сети Codespaces.
+ 
+-## Соберите топологию
++## Сначала выберите компанию
+ 
+-- TechStore: [магазины и учёт](../assets/s2_ts-network.svg).
+-- LogiTrans: [диспетчеры и логистика](../assets/s2_lt-network.svg).
+-- ServicePro: [инженеры и обслуживание](../assets/s2_sp-network.svg).
++Откройте [индивидуальные параметры](../VARIANTS.md) и [матрицу проверок S2-03](../tasks/S2-03.md). На PC/Server в Desktop → IP Configuration задайте адрес, маску /24 и свой шлюз. На SRV → Services → HTTP включите HTTP. Для PC–Switch и Switch–Router используйте Copper Straight-Through; Switch–Switch и прямой PC–Router — Copper Cross-Over либо Auto (Automatically Choose Connection Type). На 2960 команды trunk encapsulation не нужны. Проверьте реальные имена интерфейсов (`show ip interface brief`) и состояние линков.
+ 
+-Добавьте Router 1941, Switch 2960, два PC и Server. Кабель Copper Straight-Through. Подключите PC и Server к своим Fa-портам, Gi0/1 коммутатора к Gi0/0 маршрутизатора. На PC и Server откройте Desktop → IP Configuration; введите адрес, /24 (255.255.255.0) и шлюз из [таблицы](../VARIANTS.md). На Server → Services → HTTP включите HTTP. Если имена интерфейсов отличаются, используйте фактические из `show ip interface brief`.
++### TechStore
++
++[Магазин: кассы, администрация, серверная](../assets/s2_ts-network.svg). Устройства: R1 (1941), SW1 (2960), PC-CASH, PC-ADMIN, SRV.
++
++- PC-CASH Fa0 ↔ SW1 Fa0/1 (VLAN 10)
++- PC-ADMIN Fa0 ↔ SW1 Fa0/3 (VLAN 20)
++- SRV Fa0 ↔ SW1 Fa0/5 (VLAN 30)
++- SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)
++
++Два расширенных ACL inbound: на R1 Gi0/0.10 и Gi0/0.20. В каждом сначала разрешите нужные протоколы к конкретному SRV (TCP 80; у администратора также ICMP), затем запретите оставшийся IP-трафик к серверной и другому рабочему VLAN, завершите permit ip any any. Не фильтруйте ответы SRV на серверном подинтерфейсе.
++
++До ACL: Оба PC: HTTP и ping к SRV; ping между PC в обоих направлениях; ping собственного шлюза.
++
++### LogiTrans
++
++[Склад и диспетчерская: два коммутатора](../assets/s2_lt-network.svg). Устройства: R1 (1941), SW1 и SW2 (2960), PC-WH, PC-DISP, SRV.
++
++- PC-WH Fa0 ↔ SW1 Fa0/2 (VLAN 30)
++- PC-DISP Fa0 ↔ SW2 Fa0/4 (VLAN 30)
++- SRV Fa0 ↔ SW2 Fa0/6 (VLAN 40)
++- SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)
++- SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)
++
++Создайте VLAN 30 и 40 на обоих SW; оба trunk пропускают 30,40. Расширенный ACL inbound на R1 Gi0/0.30: разрешите TCP 80 к SRV, запретите оставшийся IP-трафик к VLAN 40, завершите permit ip any any. Не используйте ACL на trunk коммутаторов для этой задачи.
++
++До ACL: Оба PC: HTTP и ping к SRV; ping между PC через межкоммутаторный trunk; ping собственного шлюза.
++
++### ServicePro
++
++[Сервис: инженерная сеть и гостевой интерфейс](../assets/s2_sp-network.svg). Устройства: R1 (1941), SW1 (2960), PC-ENG1, PC-ENG2, PC-GUEST, SRV.
++
++- PC-ENG1 Fa0 ↔ SW1 Fa0/3 (VLAN 50)
++- PC-ENG2 Fa0 ↔ SW1 Fa0/5 (VLAN 50)
++- SRV Fa0 ↔ SW1 Fa0/7 (VLAN 60)
++- PC-GUEST Fa0 ↔ R1 Gi0/1 (отдельная подсеть, без VLAN)
++- SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)
++
++Два расширенных ACL inbound: R1 Gi0/0.50 — HTTP к SRV разрешён, остальное к VLAN 60 запрещено; R1 Gi0/1 — запрет IP из гостевой подсети к VLAN 50 и 60. Оба списка завершите permit ip any any, чтобы сохранить доступ к своему шлюзу. На Gi0/1 задайте обычный IP и no shutdown; encapsulation dot1Q не используется.
++
++До ACL: Оба инженера и гость: HTTP и ping к SRV; гость ping обоих инженеров и своего шлюза; инженеры ping друг друга.
+ 
+ ## Пример на отдельной учебной сети
+ 
+@@ -80,4 +117,15 @@ show ip interface gi0/0.10
+ 
+ Wildcard 0.0.0.255 соответствует /24. ACL проверяется сверху вниз, первое совпадение определяет результат. `in` — при поступлении с VLAN клиентов на маршрутизатор. HTTP к серверу разрешён, ping к серверу запрещён; остальные обращения в данном примере разрешены последней строкой. Это не полноценный межсетевой экран и не двусторонняя политика. Проверьте HTTP и ping с обоих PC, проверьте счётчики (если доступны в модели). Если ACL блокирует всё, проверьте адреса, порядок строк и направление.
+ 
+-На обоих устройствах `copy running-config startup-config` (подтвердить Enter). Затем File → Save As → `network.pkt`. Сохраните также `network.md`: адреса, порты, правила, результаты до/после. Файл `.pkt` создаётся в Packet Tracer вручную; SVG — схема, не готовый проект. Симулятор не подключён к реальной сети Codespaces.
++## Перенесите принцип на свой вариант
++
++Демонстрационная конфигурация выше не является решением вашей задачи. В TechStore добавьте третий VLAN и подинтерфейс; в LogiTrans повторите VLAN и trunk на втором коммутаторе; в ServicePro настройте физический Gi0/1 как отдельную IP-подсеть. Для разрешения ping к конкретному серверу используйте `permit icmp <сеть-источник> 0.0.0.255 host <IP-сервера>` до запрета оставшегося IP-трафика. Для межсегментного запрета — `deny ip <сеть-источник> 0.0.0.255 <сеть-назначения> 0.0.0.255`. Угловые скобки и слова-заполнители заменяйте адресами, не вводите буквально. Проверяйте порядок и направление ACL. `permit ip any any` в конце сохраняет прочий трафик; это ограниченная учебная политика, не полноценный межсетевой экран.
++
++### Диагностика
++
++- На каждом SW: `show vlan brief`, `show interfaces trunk`. На R1: `show ip interface brief`, `show ip route` (все сети connected).
++- Сначала проверьте маршрутизацию без фильтров. Если не работает, проверьте кабели, access VLAN, allowed VLAN, адрес/маску/шлюз, `no shutdown` и HTTP Service.
++- После ACL: `show access-lists`, `show ip interface Gi0/0.<VLAN>` или `show ip interface Gi0/1`. Проверьте ожидаемые результаты из своей матрицы; используйте Simulation (ARP/ICMP/TCP/HTTP) при диагностике. Одна VLAN на двух SW не маршрутизируется через R1.
++- На каждом SW и R1: `copy running-config startup-config` (Enter). File → Save As → `network.pkt`. Запишите `network.md` с проверками до/после и приложите файлы к коммиту.
++
++Справка: https://tutorials.ptnetacad.net/help/default/connectionsLinks.htm ; https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_se/configuration/guide/scg_2960/swacl.html (для справки по IOS используйте также документацию соответствующего устройства).
+diff --git a/docs/sprint-02/tasks/S2-03.md b/docs/sprint-02/tasks/S2-03.md
+index 70922a2430605f2d05f2be1d137286e616aa6e10..4e1873dfb9c4a617b45a24e0a517300e1797ebb9 100644
+--- a/docs/sprint-02/tasks/S2-03.md
++++ b/docs/sprint-02/tasks/S2-03.md
+@@ -1,27 +1,99 @@
+ # S2-03 · Сетевая защита: Packet Tracer, VLAN и ACL
+ 
+-**Цель:** Соберите индивидуальную сеть и проверьте ограничения трафика.
++**Цель:** Постройте сеть своей компании, настройте сегментацию и докажите выполнение заданной политики.
+ 
+-**Перед началом:** S2-01/S2-02 — по очереди; Packet Tracer установлен локально.
++**Перед началом:** S2-01/S2-02 — по очереди; Packet Tracer установлен локально. Редакция 2: если начали первоначальную S2-03, прежние условия сохраняются по согласованию с преподавателем. Не требуется переделывать уже выполненную работу.
+ 
+ ## Порядок работы
+ 
+-1. Соберите два PC, Switch 2960, Router 1941 и Server по варианту.
+-2. Настройте адреса, VLAN, trunk и подинтерфейсы; до ACL проверьте ping и HTTP.
+-3. Настройте ACL inbound на клиентском подинтерфейсе: HTTP к серверу разрешён, остальное к серверному сегменту запрещено.
+-4. Проверьте оба PC: HTTP работает, ping к серверу запрещён; сохраните конфигурации и .pkt.
+-5. Ознакомьтесь с Wireshark по руководству; отдельный захват не обязателен.
++1. Найдите код в [VARIANTS.md](../VARIANTS.md), выберите только свою компанию и её схему. Создайте проект с нуля.
++2. Подключите устройства и настройте адреса, access-порты, trunk и маршрутизацию. Включите HTTP на SRV. До ACL выполните все контрольные проверки из своего раздела.
++3. Настройте расширенные ACL по политике компании. Не копируйте адреса учебного примера.
++4. Выполните матрицу после ACL, сохраните конфигурации и проект. Объясните, где проходит трафик и почему он разрешён или запрещён.
++5. [Wireshark](../guides/WIRESHARK.md) — ознакомление, отдельный захват не обязателен.
+ 
+-## Что сдать
++## Политики и проверки
++
++В строках с HTTP используйте Desktop → Web Browser, адрес `http://IP-SRV` (TCP 80). Для ping — Command Prompt. «нет» означает ожидаемый отказ после ACL; до ACL соответствующие маршрутизируемые соединения должны работать. Не принимайте единичный таймаут ARP за блокировку.
++
++### TechStore
++
++![Магазин: кассы, администрация, серверная](../assets/s2_ts-network.svg)
++
++R1 (1941), SW1 (2960), PC-CASH, PC-ADMIN, SRV. Разделение ролей: кассир и администратор имеют разные разрешения.
++
++- PC-CASH → SRV: HTTP разрешён, ping запрещён.
++- PC-ADMIN → SRV: HTTP и ping разрешены.
++- PC-CASH ↔ PC-ADMIN: ping запрещён в обоих направлениях.
++- Остальные IP-обращения из VLAN 10/20 к серверной подсети и к другому рабочему VLAN запрещены; свой шлюз доступен.
++
++**До ACL:** Оба PC: HTTP и ping к SRV; ping между PC в обоих направлениях; ping собственного шлюза.
++
++| Источник | Назначение | Проверка | После ACL |
++|---|---|---|---|
++| PC-CASH | SRV | HTTP | да |
++| PC-CASH | SRV | ping | нет |
++| PC-ADMIN | SRV | HTTP | да |
++| PC-ADMIN | SRV | ping | да |
++| PC-CASH | PC-ADMIN | ping | нет |
++| PC-ADMIN | PC-CASH | ping | нет |
++| PC-CASH | свой шлюз | ping | да |
++| PC-ADMIN | свой шлюз | ping | да |
++
++### LogiTrans
++
++![Склад и диспетчерская: два коммутатора](../assets/s2_lt-network.svg)
+ 
+-- network.pkt и network.md: топология, адреса, VLAN, ACL.
+-- Доказательства ping/HTTP до ACL, HTTP и отказа ping после ACL; show vlan brief, show interfaces trunk, show access-lists (текст/скриншот).
+-- Ссылка на коммит с файлами.
++R1 (1941), SW1 и SW2 (2960), PC-WH, PC-DISP, SRV. Одна клиентская VLAN на двух коммутаторах, два trunk-соединения.
+ 
+-## Руководства
++- PC-WH и PC-DISP → SRV: HTTP разрешён, ping запрещён.
++- PC-WH ↔ PC-DISP: ping разрешён (одна VLAN, трафик не проходит через R1).
++- Остальные IP-обращения из VLAN 30 к серверной подсети запрещены; свой шлюз доступен.
++
++**До ACL:** Оба PC: HTTP и ping к SRV; ping между PC через межкоммутаторный trunk; ping собственного шлюза.
++
++| Источник | Назначение | Проверка | После ACL |
++|---|---|---|---|
++| PC-WH | SRV | HTTP | да |
++| PC-WH | SRV | ping | нет |
++| PC-DISP | SRV | HTTP | да |
++| PC-DISP | SRV | ping | нет |
++| PC-WH | PC-DISP | ping | да |
++| PC-DISP | PC-WH | ping | да |
++| PC-WH | свой шлюз | ping | да |
++| PC-DISP | свой шлюз | ping | да |
++
++### ServicePro
++
++![Сервис: инженерная сеть и гостевой интерфейс](../assets/s2_sp-network.svg)
++
++R1 (1941), SW1 (2960), PC-ENG1, PC-ENG2, PC-GUEST, SRV. Разграничение доверенного и гостевого сегментов: отдельный L3-интерфейс.
++
++- PC-ENG1 и PC-ENG2 → SRV: HTTP разрешён, ping запрещён.
++- PC-GUEST → SRV: HTTP и ping запрещены.
++- PC-GUEST → оба инженерных PC: ping запрещён.
++- Гость может ping своего шлюза; инженеры могут ping друг друга.
++- Остальные IP-обращения из VLAN 50 к серверной подсети и из гостевой подсети к VLAN 50/60 запрещены. Обратная инициатива из внутренних сетей отдельно не оценивается: ACL не является stateful firewall.
++
++**До ACL:** Оба инженера и гость: HTTP и ping к SRV; гость ping обоих инженеров и своего шлюза; инженеры ping друг друга.
++
++| Источник | Назначение | Проверка | После ACL |
++|---|---|---|---|
++| PC-ENG1 | SRV | HTTP | да |
++| PC-ENG1 | SRV | ping | нет |
++| PC-ENG2 | SRV | HTTP | да |
++| PC-ENG2 | SRV | ping | нет |
++| PC-GUEST | SRV | HTTP | нет |
++| PC-GUEST | SRV | ping | нет |
++| PC-GUEST | PC-ENG1 | ping | нет |
++| PC-GUEST | PC-ENG2 | ping | нет |
++| PC-GUEST | свой шлюз | ping | да |
++| PC-ENG1 | PC-ENG2 | ping | да |
++
++## Что сдать
+ 
+-- [PACKET_TRACER](../guides/PACKET_TRACER.md)
+-- [WIRESHARK](../guides/WIRESHARK.md)
+-- [Варианты](../VARIANTS.md)
++- `work/sprint-02/ВАШ-КОД/network.pkt` и `network.md`: топология, IP/маски/шлюзы, VLAN и порты, ACL и направление применения, результаты до и после ACL по матрице своей компании.
++- Вывод `show vlan brief` и `show interfaces trunk` с каждого коммутатора; `show ip interface brief`, `show ip route`, `show access-lists` и `show ip interface` для фильтруемых интерфейсов R1 (текст/скриншот).
++- Ссылка на коммит. Не публикуйте секреты; сохраняйте собственные результаты.
+ 
+-Точные индивидуальные параметры и сроки — в YouGile.
++[Практическое руководство Packet Tracer](../guides/PACKET_TRACER.md). Точные индивидуальные параметры и сроки — в YouGile.
+diff --git a/sprint-02/variants.json b/sprint-02/variants.json
+index b0140c27076accb06edfb73c1b4b7aa57fb71da5..6dccdbec465e17647a3412a1c5a64af938a053d4 100644
+--- a/sprint-02/variants.json
++++ b/sprint-02/variants.json
+@@ -11,23 +11,57 @@
+     "object": "Товары",
+     "field1": "sku",
+     "field2": "product",
+-    "client_label": "Магазины",
+-    "server_label": "Сервер учёта",
+-    "vlan_client": 10,
+-    "vlan_server": 20,
+-    "client_subnet": "10.11.10.0/24",
+-    "server_subnet": "10.11.20.0/24",
+-    "client_ip": "10.11.10.10",
+-    "client2_ip": "10.11.10.11",
+-    "server_ip": "10.11.20.10",
+-    "client_gateway": "10.11.10.1",
+-    "server_gateway": "10.11.20.1",
+-    "client_port": "Fa0/1",
+-    "client2_port": "Fa0/3",
+-    "server_port": "Fa0/5",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/TS-11"
++    "work": "work/sprint-02/TS-11",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-CASH",
++          "vlan": 10,
++          "ip": "10.11.10.10",
++          "gateway": "10.11.10.1",
++          "port": "SW1 Fa0/1"
++        },
++        {
++          "name": "PC-ADMIN",
++          "vlan": 20,
++          "ip": "10.11.20.10",
++          "gateway": "10.11.20.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "SRV",
++          "vlan": 30,
++          "ip": "10.11.30.10",
++          "gateway": "10.11.30.1",
++          "port": "SW1 Fa0/5"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.10",
++          "vlan": 10,
++          "ip": "10.11.10.1",
++          "subnet": "10.11.10.0/24"
++        },
++        {
++          "interface": "Gi0/0.20",
++          "vlan": 20,
++          "ip": "10.11.20.1",
++          "subnet": "10.11.20.0/24"
++        },
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.11.30.1",
++          "subnet": "10.11.30.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
++      ]
++    }
+   },
+   {
+     "variant": "1.2",
+@@ -41,23 +75,57 @@
+     "object": "Товары",
+     "field1": "sku",
+     "field2": "product",
+-    "client_label": "Магазины",
+-    "server_label": "Сервер учёта",
+-    "vlan_client": 10,
+-    "vlan_server": 20,
+-    "client_subnet": "10.12.10.0/24",
+-    "server_subnet": "10.12.20.0/24",
+-    "client_ip": "10.12.10.10",
+-    "client2_ip": "10.12.10.11",
+-    "server_ip": "10.12.20.10",
+-    "client_gateway": "10.12.10.1",
+-    "server_gateway": "10.12.20.1",
+-    "client_port": "Fa0/1",
+-    "client2_port": "Fa0/3",
+-    "server_port": "Fa0/5",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/TS-12"
++    "work": "work/sprint-02/TS-12",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-CASH",
++          "vlan": 10,
++          "ip": "10.12.10.10",
++          "gateway": "10.12.10.1",
++          "port": "SW1 Fa0/1"
++        },
++        {
++          "name": "PC-ADMIN",
++          "vlan": 20,
++          "ip": "10.12.20.10",
++          "gateway": "10.12.20.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "SRV",
++          "vlan": 30,
++          "ip": "10.12.30.10",
++          "gateway": "10.12.30.1",
++          "port": "SW1 Fa0/5"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.10",
++          "vlan": 10,
++          "ip": "10.12.10.1",
++          "subnet": "10.12.10.0/24"
++        },
++        {
++          "interface": "Gi0/0.20",
++          "vlan": 20,
++          "ip": "10.12.20.1",
++          "subnet": "10.12.20.0/24"
++        },
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.12.30.1",
++          "subnet": "10.12.30.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
++      ]
++    }
+   },
+   {
+     "variant": "1.3",
+@@ -71,23 +139,57 @@
+     "object": "Товары",
+     "field1": "sku",
+     "field2": "product",
+-    "client_label": "Магазины",
+-    "server_label": "Сервер учёта",
+-    "vlan_client": 10,
+-    "vlan_server": 20,
+-    "client_subnet": "10.13.10.0/24",
+-    "server_subnet": "10.13.20.0/24",
+-    "client_ip": "10.13.10.10",
+-    "client2_ip": "10.13.10.11",
+-    "server_ip": "10.13.20.10",
+-    "client_gateway": "10.13.10.1",
+-    "server_gateway": "10.13.20.1",
+-    "client_port": "Fa0/1",
+-    "client2_port": "Fa0/3",
+-    "server_port": "Fa0/5",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/TS-13"
++    "work": "work/sprint-02/TS-13",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-CASH",
++          "vlan": 10,
++          "ip": "10.13.10.10",
++          "gateway": "10.13.10.1",
++          "port": "SW1 Fa0/1"
++        },
++        {
++          "name": "PC-ADMIN",
++          "vlan": 20,
++          "ip": "10.13.20.10",
++          "gateway": "10.13.20.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "SRV",
++          "vlan": 30,
++          "ip": "10.13.30.10",
++          "gateway": "10.13.30.1",
++          "port": "SW1 Fa0/5"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.10",
++          "vlan": 10,
++          "ip": "10.13.10.1",
++          "subnet": "10.13.10.0/24"
++        },
++        {
++          "interface": "Gi0/0.20",
++          "vlan": 20,
++          "ip": "10.13.20.1",
++          "subnet": "10.13.20.0/24"
++        },
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.13.30.1",
++          "subnet": "10.13.30.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
++      ]
++    }
+   },
+   {
+     "variant": "1.4",
+@@ -101,23 +203,57 @@
+     "object": "Товары",
+     "field1": "sku",
+     "field2": "product",
+-    "client_label": "Магазины",
+-    "server_label": "Сервер учёта",
+-    "vlan_client": 10,
+-    "vlan_server": 20,
+-    "client_subnet": "10.14.10.0/24",
+-    "server_subnet": "10.14.20.0/24",
+-    "client_ip": "10.14.10.10",
+-    "client2_ip": "10.14.10.11",
+-    "server_ip": "10.14.20.10",
+-    "client_gateway": "10.14.10.1",
+-    "server_gateway": "10.14.20.1",
+-    "client_port": "Fa0/1",
+-    "client2_port": "Fa0/3",
+-    "server_port": "Fa0/5",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/TS-14"
++    "work": "work/sprint-02/TS-14",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-CASH",
++          "vlan": 10,
++          "ip": "10.14.10.10",
++          "gateway": "10.14.10.1",
++          "port": "SW1 Fa0/1"
++        },
++        {
++          "name": "PC-ADMIN",
++          "vlan": 20,
++          "ip": "10.14.20.10",
++          "gateway": "10.14.20.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "SRV",
++          "vlan": 30,
++          "ip": "10.14.30.10",
++          "gateway": "10.14.30.1",
++          "port": "SW1 Fa0/5"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.10",
++          "vlan": 10,
++          "ip": "10.14.10.1",
++          "subnet": "10.14.10.0/24"
++        },
++        {
++          "interface": "Gi0/0.20",
++          "vlan": 20,
++          "ip": "10.14.20.1",
++          "subnet": "10.14.20.0/24"
++        },
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.14.30.1",
++          "subnet": "10.14.30.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
++      ]
++    }
+   },
+   {
+     "variant": "2.1",
+@@ -131,23 +267,52 @@
+     "object": "Отправления",
+     "field1": "tracking",
+     "field2": "destination",
+-    "client_label": "Диспетчеры",
+-    "server_label": "Сервер логистики",
+-    "vlan_client": 30,
+-    "vlan_server": 40,
+-    "client_subnet": "10.21.30.0/24",
+-    "server_subnet": "10.21.40.0/24",
+-    "client_ip": "10.21.30.10",
+-    "client2_ip": "10.21.30.11",
+-    "server_ip": "10.21.40.10",
+-    "client_gateway": "10.21.30.1",
+-    "server_gateway": "10.21.40.1",
+-    "client_port": "Fa0/2",
+-    "client2_port": "Fa0/4",
+-    "server_port": "Fa0/6",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/LT-21"
++    "work": "work/sprint-02/LT-21",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-WH",
++          "vlan": 30,
++          "ip": "10.21.30.10",
++          "gateway": "10.21.30.1",
++          "port": "SW1 Fa0/2"
++        },
++        {
++          "name": "PC-DISP",
++          "vlan": 30,
++          "ip": "10.21.30.11",
++          "gateway": "10.21.30.1",
++          "port": "SW2 Fa0/4"
++        },
++        {
++          "name": "SRV",
++          "vlan": 40,
++          "ip": "10.21.40.10",
++          "gateway": "10.21.40.1",
++          "port": "SW2 Fa0/6"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.21.30.1",
++          "subnet": "10.21.30.0/24"
++        },
++        {
++          "interface": "Gi0/0.40",
++          "vlan": 40,
++          "ip": "10.21.40.1",
++          "subnet": "10.21.40.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
++        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
++      ]
++    }
+   },
+   {
+     "variant": "2.2",
+@@ -161,23 +326,52 @@
+     "object": "Отправления",
+     "field1": "tracking",
+     "field2": "destination",
+-    "client_label": "Диспетчеры",
+-    "server_label": "Сервер логистики",
+-    "vlan_client": 30,
+-    "vlan_server": 40,
+-    "client_subnet": "10.22.30.0/24",
+-    "server_subnet": "10.22.40.0/24",
+-    "client_ip": "10.22.30.10",
+-    "client2_ip": "10.22.30.11",
+-    "server_ip": "10.22.40.10",
+-    "client_gateway": "10.22.30.1",
+-    "server_gateway": "10.22.40.1",
+-    "client_port": "Fa0/2",
+-    "client2_port": "Fa0/4",
+-    "server_port": "Fa0/6",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/LT-22"
++    "work": "work/sprint-02/LT-22",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-WH",
++          "vlan": 30,
++          "ip": "10.22.30.10",
++          "gateway": "10.22.30.1",
++          "port": "SW1 Fa0/2"
++        },
++        {
++          "name": "PC-DISP",
++          "vlan": 30,
++          "ip": "10.22.30.11",
++          "gateway": "10.22.30.1",
++          "port": "SW2 Fa0/4"
++        },
++        {
++          "name": "SRV",
++          "vlan": 40,
++          "ip": "10.22.40.10",
++          "gateway": "10.22.40.1",
++          "port": "SW2 Fa0/6"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.22.30.1",
++          "subnet": "10.22.30.0/24"
++        },
++        {
++          "interface": "Gi0/0.40",
++          "vlan": 40,
++          "ip": "10.22.40.1",
++          "subnet": "10.22.40.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
++        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
++      ]
++    }
+   },
+   {
+     "variant": "2.3",
+@@ -191,23 +385,52 @@
+     "object": "Отправления",
+     "field1": "tracking",
+     "field2": "destination",
+-    "client_label": "Диспетчеры",
+-    "server_label": "Сервер логистики",
+-    "vlan_client": 30,
+-    "vlan_server": 40,
+-    "client_subnet": "10.23.30.0/24",
+-    "server_subnet": "10.23.40.0/24",
+-    "client_ip": "10.23.30.10",
+-    "client2_ip": "10.23.30.11",
+-    "server_ip": "10.23.40.10",
+-    "client_gateway": "10.23.30.1",
+-    "server_gateway": "10.23.40.1",
+-    "client_port": "Fa0/2",
+-    "client2_port": "Fa0/4",
+-    "server_port": "Fa0/6",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/LT-23"
++    "work": "work/sprint-02/LT-23",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-WH",
++          "vlan": 30,
++          "ip": "10.23.30.10",
++          "gateway": "10.23.30.1",
++          "port": "SW1 Fa0/2"
++        },
++        {
++          "name": "PC-DISP",
++          "vlan": 30,
++          "ip": "10.23.30.11",
++          "gateway": "10.23.30.1",
++          "port": "SW2 Fa0/4"
++        },
++        {
++          "name": "SRV",
++          "vlan": 40,
++          "ip": "10.23.40.10",
++          "gateway": "10.23.40.1",
++          "port": "SW2 Fa0/6"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.23.30.1",
++          "subnet": "10.23.30.0/24"
++        },
++        {
++          "interface": "Gi0/0.40",
++          "vlan": 40,
++          "ip": "10.23.40.1",
++          "subnet": "10.23.40.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
++        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
++      ]
++    }
+   },
+   {
+     "variant": "2.4",
+@@ -221,23 +444,52 @@
+     "object": "Отправления",
+     "field1": "tracking",
+     "field2": "destination",
+-    "client_label": "Диспетчеры",
+-    "server_label": "Сервер логистики",
+-    "vlan_client": 30,
+-    "vlan_server": 40,
+-    "client_subnet": "10.24.30.0/24",
+-    "server_subnet": "10.24.40.0/24",
+-    "client_ip": "10.24.30.10",
+-    "client2_ip": "10.24.30.11",
+-    "server_ip": "10.24.40.10",
+-    "client_gateway": "10.24.30.1",
+-    "server_gateway": "10.24.40.1",
+-    "client_port": "Fa0/2",
+-    "client2_port": "Fa0/4",
+-    "server_port": "Fa0/6",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/LT-24"
++    "work": "work/sprint-02/LT-24",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-WH",
++          "vlan": 30,
++          "ip": "10.24.30.10",
++          "gateway": "10.24.30.1",
++          "port": "SW1 Fa0/2"
++        },
++        {
++          "name": "PC-DISP",
++          "vlan": 30,
++          "ip": "10.24.30.11",
++          "gateway": "10.24.30.1",
++          "port": "SW2 Fa0/4"
++        },
++        {
++          "name": "SRV",
++          "vlan": 40,
++          "ip": "10.24.40.10",
++          "gateway": "10.24.40.1",
++          "port": "SW2 Fa0/6"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.24.30.1",
++          "subnet": "10.24.30.0/24"
++        },
++        {
++          "interface": "Gi0/0.40",
++          "vlan": 40,
++          "ip": "10.24.40.1",
++          "subnet": "10.24.40.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
++        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
++      ]
++    }
+   },
+   {
+     "variant": "2.5",
+@@ -251,23 +503,52 @@
+     "object": "Отправления",
+     "field1": "tracking",
+     "field2": "destination",
+-    "client_label": "Диспетчеры",
+-    "server_label": "Сервер логистики",
+-    "vlan_client": 30,
+-    "vlan_server": 40,
+-    "client_subnet": "10.25.30.0/24",
+-    "server_subnet": "10.25.40.0/24",
+-    "client_ip": "10.25.30.10",
+-    "client2_ip": "10.25.30.11",
+-    "server_ip": "10.25.40.10",
+-    "client_gateway": "10.25.30.1",
+-    "server_gateway": "10.25.40.1",
+-    "client_port": "Fa0/2",
+-    "client2_port": "Fa0/4",
+-    "server_port": "Fa0/6",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/LT-25"
++    "work": "work/sprint-02/LT-25",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-WH",
++          "vlan": 30,
++          "ip": "10.25.30.10",
++          "gateway": "10.25.30.1",
++          "port": "SW1 Fa0/2"
++        },
++        {
++          "name": "PC-DISP",
++          "vlan": 30,
++          "ip": "10.25.30.11",
++          "gateway": "10.25.30.1",
++          "port": "SW2 Fa0/4"
++        },
++        {
++          "name": "SRV",
++          "vlan": 40,
++          "ip": "10.25.40.10",
++          "gateway": "10.25.40.1",
++          "port": "SW2 Fa0/6"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.30",
++          "vlan": 30,
++          "ip": "10.25.30.1",
++          "subnet": "10.25.30.0/24"
++        },
++        {
++          "interface": "Gi0/0.40",
++          "vlan": 40,
++          "ip": "10.25.40.1",
++          "subnet": "10.25.40.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
++        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
++      ]
++    }
+   },
+   {
+     "variant": "3.1",
+@@ -281,23 +562,64 @@
+     "object": "Сервисные работы",
+     "field1": "equipment",
+     "field2": "work_type",
+-    "client_label": "Инженеры",
+-    "server_label": "Сервер обслуживания",
+-    "vlan_client": 50,
+-    "vlan_server": 60,
+-    "client_subnet": "10.31.50.0/24",
+-    "server_subnet": "10.31.60.0/24",
+-    "client_ip": "10.31.50.10",
+-    "client2_ip": "10.31.50.11",
+-    "server_ip": "10.31.60.10",
+-    "client_gateway": "10.31.50.1",
+-    "server_gateway": "10.31.60.1",
+-    "client_port": "Fa0/3",
+-    "client2_port": "Fa0/5",
+-    "server_port": "Fa0/7",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/SP-31"
++    "work": "work/sprint-02/SP-31",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-ENG1",
++          "vlan": 50,
++          "ip": "10.31.50.10",
++          "gateway": "10.31.50.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "PC-ENG2",
++          "vlan": 50,
++          "ip": "10.31.50.11",
++          "gateway": "10.31.50.1",
++          "port": "SW1 Fa0/5"
++        },
++        {
++          "name": "SRV",
++          "vlan": 60,
++          "ip": "10.31.60.10",
++          "gateway": "10.31.60.1",
++          "port": "SW1 Fa0/7"
++        },
++        {
++          "name": "PC-GUEST",
++          "vlan": null,
++          "ip": "10.31.70.10",
++          "gateway": "10.31.70.1",
++          "port": "R1 Gi0/1"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.50",
++          "vlan": 50,
++          "ip": "10.31.50.1",
++          "subnet": "10.31.50.0/24"
++        },
++        {
++          "interface": "Gi0/0.60",
++          "vlan": 60,
++          "ip": "10.31.60.1",
++          "subnet": "10.31.60.0/24"
++        },
++        {
++          "interface": "Gi0/1",
++          "vlan": null,
++          "ip": "10.31.70.1",
++          "subnet": "10.31.70.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
++      ]
++    }
+   },
+   {
+     "variant": "3.2",
+@@ -311,23 +633,64 @@
+     "object": "Сервисные работы",
+     "field1": "equipment",
+     "field2": "work_type",
+-    "client_label": "Инженеры",
+-    "server_label": "Сервер обслуживания",
+-    "vlan_client": 50,
+-    "vlan_server": 60,
+-    "client_subnet": "10.32.50.0/24",
+-    "server_subnet": "10.32.60.0/24",
+-    "client_ip": "10.32.50.10",
+-    "client2_ip": "10.32.50.11",
+-    "server_ip": "10.32.60.10",
+-    "client_gateway": "10.32.50.1",
+-    "server_gateway": "10.32.60.1",
+-    "client_port": "Fa0/3",
+-    "client2_port": "Fa0/5",
+-    "server_port": "Fa0/7",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/SP-32"
++    "work": "work/sprint-02/SP-32",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-ENG1",
++          "vlan": 50,
++          "ip": "10.32.50.10",
++          "gateway": "10.32.50.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "PC-ENG2",
++          "vlan": 50,
++          "ip": "10.32.50.11",
++          "gateway": "10.32.50.1",
++          "port": "SW1 Fa0/5"
++        },
++        {
++          "name": "SRV",
++          "vlan": 60,
++          "ip": "10.32.60.10",
++          "gateway": "10.32.60.1",
++          "port": "SW1 Fa0/7"
++        },
++        {
++          "name": "PC-GUEST",
++          "vlan": null,
++          "ip": "10.32.70.10",
++          "gateway": "10.32.70.1",
++          "port": "R1 Gi0/1"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.50",
++          "vlan": 50,
++          "ip": "10.32.50.1",
++          "subnet": "10.32.50.0/24"
++        },
++        {
++          "interface": "Gi0/0.60",
++          "vlan": 60,
++          "ip": "10.32.60.1",
++          "subnet": "10.32.60.0/24"
++        },
++        {
++          "interface": "Gi0/1",
++          "vlan": null,
++          "ip": "10.32.70.1",
++          "subnet": "10.32.70.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
++      ]
++    }
+   },
+   {
+     "variant": "3.3",
+@@ -341,23 +704,64 @@
+     "object": "Сервисные работы",
+     "field1": "equipment",
+     "field2": "work_type",
+-    "client_label": "Инженеры",
+-    "server_label": "Сервер обслуживания",
+-    "vlan_client": 50,
+-    "vlan_server": 60,
+-    "client_subnet": "10.33.50.0/24",
+-    "server_subnet": "10.33.60.0/24",
+-    "client_ip": "10.33.50.10",
+-    "client2_ip": "10.33.50.11",
+-    "server_ip": "10.33.60.10",
+-    "client_gateway": "10.33.50.1",
+-    "server_gateway": "10.33.60.1",
+-    "client_port": "Fa0/3",
+-    "client2_port": "Fa0/5",
+-    "server_port": "Fa0/7",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/SP-33"
++    "work": "work/sprint-02/SP-33",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-ENG1",
++          "vlan": 50,
++          "ip": "10.33.50.10",
++          "gateway": "10.33.50.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "PC-ENG2",
++          "vlan": 50,
++          "ip": "10.33.50.11",
++          "gateway": "10.33.50.1",
++          "port": "SW1 Fa0/5"
++        },
++        {
++          "name": "SRV",
++          "vlan": 60,
++          "ip": "10.33.60.10",
++          "gateway": "10.33.60.1",
++          "port": "SW1 Fa0/7"
++        },
++        {
++          "name": "PC-GUEST",
++          "vlan": null,
++          "ip": "10.33.70.10",
++          "gateway": "10.33.70.1",
++          "port": "R1 Gi0/1"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.50",
++          "vlan": 50,
++          "ip": "10.33.50.1",
++          "subnet": "10.33.50.0/24"
++        },
++        {
++          "interface": "Gi0/0.60",
++          "vlan": 60,
++          "ip": "10.33.60.1",
++          "subnet": "10.33.60.0/24"
++        },
++        {
++          "interface": "Gi0/1",
++          "vlan": null,
++          "ip": "10.33.70.1",
++          "subnet": "10.33.70.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
++      ]
++    }
+   },
+   {
+     "variant": "3.4",
+@@ -371,23 +775,64 @@
+     "object": "Сервисные работы",
+     "field1": "equipment",
+     "field2": "work_type",
+-    "client_label": "Инженеры",
+-    "server_label": "Сервер обслуживания",
+-    "vlan_client": 50,
+-    "vlan_server": 60,
+-    "client_subnet": "10.34.50.0/24",
+-    "server_subnet": "10.34.60.0/24",
+-    "client_ip": "10.34.50.10",
+-    "client2_ip": "10.34.50.11",
+-    "server_ip": "10.34.60.10",
+-    "client_gateway": "10.34.50.1",
+-    "server_gateway": "10.34.60.1",
+-    "client_port": "Fa0/3",
+-    "client2_port": "Fa0/5",
+-    "server_port": "Fa0/7",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/SP-34"
++    "work": "work/sprint-02/SP-34",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-ENG1",
++          "vlan": 50,
++          "ip": "10.34.50.10",
++          "gateway": "10.34.50.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "PC-ENG2",
++          "vlan": 50,
++          "ip": "10.34.50.11",
++          "gateway": "10.34.50.1",
++          "port": "SW1 Fa0/5"
++        },
++        {
++          "name": "SRV",
++          "vlan": 60,
++          "ip": "10.34.60.10",
++          "gateway": "10.34.60.1",
++          "port": "SW1 Fa0/7"
++        },
++        {
++          "name": "PC-GUEST",
++          "vlan": null,
++          "ip": "10.34.70.10",
++          "gateway": "10.34.70.1",
++          "port": "R1 Gi0/1"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.50",
++          "vlan": 50,
++          "ip": "10.34.50.1",
++          "subnet": "10.34.50.0/24"
++        },
++        {
++          "interface": "Gi0/0.60",
++          "vlan": 60,
++          "ip": "10.34.60.1",
++          "subnet": "10.34.60.0/24"
++        },
++        {
++          "interface": "Gi0/1",
++          "vlan": null,
++          "ip": "10.34.70.1",
++          "subnet": "10.34.70.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
++      ]
++    }
+   },
+   {
+     "variant": "3.5",
+@@ -401,22 +846,63 @@
+     "object": "Сервисные работы",
+     "field1": "equipment",
+     "field2": "work_type",
+-    "client_label": "Инженеры",
+-    "server_label": "Сервер обслуживания",
+-    "vlan_client": 50,
+-    "vlan_server": 60,
+-    "client_subnet": "10.35.50.0/24",
+-    "server_subnet": "10.35.60.0/24",
+-    "client_ip": "10.35.50.10",
+-    "client2_ip": "10.35.50.11",
+-    "server_ip": "10.35.60.10",
+-    "client_gateway": "10.35.50.1",
+-    "server_gateway": "10.35.60.1",
+-    "client_port": "Fa0/3",
+-    "client2_port": "Fa0/5",
+-    "server_port": "Fa0/7",
+-    "trunk": "Gi0/1",
+-    "router": "Gi0/0",
+-    "work": "work/sprint-02/SP-35"
++    "work": "work/sprint-02/SP-35",
++    "network": {
++      "revision": 2,
++      "mask": "255.255.255.0",
++      "endpoints": [
++        {
++          "name": "PC-ENG1",
++          "vlan": 50,
++          "ip": "10.35.50.10",
++          "gateway": "10.35.50.1",
++          "port": "SW1 Fa0/3"
++        },
++        {
++          "name": "PC-ENG2",
++          "vlan": 50,
++          "ip": "10.35.50.11",
++          "gateway": "10.35.50.1",
++          "port": "SW1 Fa0/5"
++        },
++        {
++          "name": "SRV",
++          "vlan": 60,
++          "ip": "10.35.60.10",
++          "gateway": "10.35.60.1",
++          "port": "SW1 Fa0/7"
++        },
++        {
++          "name": "PC-GUEST",
++          "vlan": null,
++          "ip": "10.35.70.10",
++          "gateway": "10.35.70.1",
++          "port": "R1 Gi0/1"
++        }
++      ],
++      "router_interfaces": [
++        {
++          "interface": "Gi0/0.50",
++          "vlan": 50,
++          "ip": "10.35.50.1",
++          "subnet": "10.35.50.0/24"
++        },
++        {
++          "interface": "Gi0/0.60",
++          "vlan": 60,
++          "ip": "10.35.60.1",
++          "subnet": "10.35.60.0/24"
++        },
++        {
++          "interface": "Gi0/1",
++          "vlan": null,
++          "ip": "10.35.70.1",
++          "subnet": "10.35.70.0/24"
++        }
++      ],
++      "trunks": [
++        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
++      ]
++    }
+   }
+ ]

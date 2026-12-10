@@ -11,23 +11,57 @@
     "object": "Товары",
     "field1": "sku",
     "field2": "product",
-    "client_label": "Магазины",
-    "server_label": "Сервер учёта",
-    "vlan_client": 10,
-    "vlan_server": 20,
-    "client_subnet": "10.11.10.0/24",
-    "server_subnet": "10.11.20.0/24",
-    "client_ip": "10.11.10.10",
-    "client2_ip": "10.11.10.11",
-    "server_ip": "10.11.20.10",
-    "client_gateway": "10.11.10.1",
-    "server_gateway": "10.11.20.1",
-    "client_port": "Fa0/1",
-    "client2_port": "Fa0/3",
-    "server_port": "Fa0/5",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/TS-11"
+    "work": "work/sprint-02/TS-11",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-CASH",
+          "vlan": 10,
+          "ip": "10.11.10.10",
+          "gateway": "10.11.10.1",
+          "port": "SW1 Fa0/1"
+        },
+        {
+          "name": "PC-ADMIN",
+          "vlan": 20,
+          "ip": "10.11.20.10",
+          "gateway": "10.11.20.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "SRV",
+          "vlan": 30,
+          "ip": "10.11.30.10",
+          "gateway": "10.11.30.1",
+          "port": "SW1 Fa0/5"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.10",
+          "vlan": 10,
+          "ip": "10.11.10.1",
+          "subnet": "10.11.10.0/24"
+        },
+        {
+          "interface": "Gi0/0.20",
+          "vlan": 20,
+          "ip": "10.11.20.1",
+          "subnet": "10.11.20.0/24"
+        },
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.11.30.1",
+          "subnet": "10.11.30.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
+      ]
+    }
   },
   {
     "variant": "1.2",
@@ -41,23 +75,57 @@
     "object": "Товары",
     "field1": "sku",
     "field2": "product",
-    "client_label": "Магазины",
-    "server_label": "Сервер учёта",
-    "vlan_client": 10,
-    "vlan_server": 20,
-    "client_subnet": "10.12.10.0/24",
-    "server_subnet": "10.12.20.0/24",
-    "client_ip": "10.12.10.10",
-    "client2_ip": "10.12.10.11",
-    "server_ip": "10.12.20.10",
-    "client_gateway": "10.12.10.1",
-    "server_gateway": "10.12.20.1",
-    "client_port": "Fa0/1",
-    "client2_port": "Fa0/3",
-    "server_port": "Fa0/5",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/TS-12"
+    "work": "work/sprint-02/TS-12",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-CASH",
+          "vlan": 10,
+          "ip": "10.12.10.10",
+          "gateway": "10.12.10.1",
+          "port": "SW1 Fa0/1"
+        },
+        {
+          "name": "PC-ADMIN",
+          "vlan": 20,
+          "ip": "10.12.20.10",
+          "gateway": "10.12.20.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "SRV",
+          "vlan": 30,
+          "ip": "10.12.30.10",
+          "gateway": "10.12.30.1",
+          "port": "SW1 Fa0/5"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.10",
+          "vlan": 10,
+          "ip": "10.12.10.1",
+          "subnet": "10.12.10.0/24"
+        },
+        {
+          "interface": "Gi0/0.20",
+          "vlan": 20,
+          "ip": "10.12.20.1",
+          "subnet": "10.12.20.0/24"
+        },
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.12.30.1",
+          "subnet": "10.12.30.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
+      ]
+    }
   },
   {
     "variant": "1.3",
@@ -71,23 +139,57 @@
     "object": "Товары",
     "field1": "sku",
     "field2": "product",
-    "client_label": "Магазины",
-    "server_label": "Сервер учёта",
-    "vlan_client": 10,
-    "vlan_server": 20,
-    "client_subnet": "10.13.10.0/24",
-    "server_subnet": "10.13.20.0/24",
-    "client_ip": "10.13.10.10",
-    "client2_ip": "10.13.10.11",
-    "server_ip": "10.13.20.10",
-    "client_gateway": "10.13.10.1",
-    "server_gateway": "10.13.20.1",
-    "client_port": "Fa0/1",
-    "client2_port": "Fa0/3",
-    "server_port": "Fa0/5",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/TS-13"
+    "work": "work/sprint-02/TS-13",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-CASH",
+          "vlan": 10,
+          "ip": "10.13.10.10",
+          "gateway": "10.13.10.1",
+          "port": "SW1 Fa0/1"
+        },
+        {
+          "name": "PC-ADMIN",
+          "vlan": 20,
+          "ip": "10.13.20.10",
+          "gateway": "10.13.20.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "SRV",
+          "vlan": 30,
+          "ip": "10.13.30.10",
+          "gateway": "10.13.30.1",
+          "port": "SW1 Fa0/5"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.10",
+          "vlan": 10,
+          "ip": "10.13.10.1",
+          "subnet": "10.13.10.0/24"
+        },
+        {
+          "interface": "Gi0/0.20",
+          "vlan": 20,
+          "ip": "10.13.20.1",
+          "subnet": "10.13.20.0/24"
+        },
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.13.30.1",
+          "subnet": "10.13.30.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
+      ]
+    }
   },
   {
     "variant": "1.4",
@@ -101,23 +203,57 @@
     "object": "Товары",
     "field1": "sku",
     "field2": "product",
-    "client_label": "Магазины",
-    "server_label": "Сервер учёта",
-    "vlan_client": 10,
-    "vlan_server": 20,
-    "client_subnet": "10.14.10.0/24",
-    "server_subnet": "10.14.20.0/24",
-    "client_ip": "10.14.10.10",
-    "client2_ip": "10.14.10.11",
-    "server_ip": "10.14.20.10",
-    "client_gateway": "10.14.10.1",
-    "server_gateway": "10.14.20.1",
-    "client_port": "Fa0/1",
-    "client2_port": "Fa0/3",
-    "server_port": "Fa0/5",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/TS-14"
+    "work": "work/sprint-02/TS-14",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-CASH",
+          "vlan": 10,
+          "ip": "10.14.10.10",
+          "gateway": "10.14.10.1",
+          "port": "SW1 Fa0/1"
+        },
+        {
+          "name": "PC-ADMIN",
+          "vlan": 20,
+          "ip": "10.14.20.10",
+          "gateway": "10.14.20.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "SRV",
+          "vlan": 30,
+          "ip": "10.14.30.10",
+          "gateway": "10.14.30.1",
+          "port": "SW1 Fa0/5"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.10",
+          "vlan": 10,
+          "ip": "10.14.10.1",
+          "subnet": "10.14.10.0/24"
+        },
+        {
+          "interface": "Gi0/0.20",
+          "vlan": 20,
+          "ip": "10.14.20.1",
+          "subnet": "10.14.20.0/24"
+        },
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.14.30.1",
+          "subnet": "10.14.30.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)"
+      ]
+    }
   },
   {
     "variant": "2.1",
@@ -131,23 +267,52 @@
     "object": "Отправления",
     "field1": "tracking",
     "field2": "destination",
-    "client_label": "Диспетчеры",
-    "server_label": "Сервер логистики",
-    "vlan_client": 30,
-    "vlan_server": 40,
-    "client_subnet": "10.21.30.0/24",
-    "server_subnet": "10.21.40.0/24",
-    "client_ip": "10.21.30.10",
-    "client2_ip": "10.21.30.11",
-    "server_ip": "10.21.40.10",
-    "client_gateway": "10.21.30.1",
-    "server_gateway": "10.21.40.1",
-    "client_port": "Fa0/2",
-    "client2_port": "Fa0/4",
-    "server_port": "Fa0/6",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/LT-21"
+    "work": "work/sprint-02/LT-21",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-WH",
+          "vlan": 30,
+          "ip": "10.21.30.10",
+          "gateway": "10.21.30.1",
+          "port": "SW1 Fa0/2"
+        },
+        {
+          "name": "PC-DISP",
+          "vlan": 30,
+          "ip": "10.21.30.11",
+          "gateway": "10.21.30.1",
+          "port": "SW2 Fa0/4"
+        },
+        {
+          "name": "SRV",
+          "vlan": 40,
+          "ip": "10.21.40.10",
+          "gateway": "10.21.40.1",
+          "port": "SW2 Fa0/6"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.21.30.1",
+          "subnet": "10.21.30.0/24"
+        },
+        {
+          "interface": "Gi0/0.40",
+          "vlan": 40,
+          "ip": "10.21.40.1",
+          "subnet": "10.21.40.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
+        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
+      ]
+    }
   },
   {
     "variant": "2.2",
@@ -161,23 +326,52 @@
     "object": "Отправления",
     "field1": "tracking",
     "field2": "destination",
-    "client_label": "Диспетчеры",
-    "server_label": "Сервер логистики",
-    "vlan_client": 30,
-    "vlan_server": 40,
-    "client_subnet": "10.22.30.0/24",
-    "server_subnet": "10.22.40.0/24",
-    "client_ip": "10.22.30.10",
-    "client2_ip": "10.22.30.11",
-    "server_ip": "10.22.40.10",
-    "client_gateway": "10.22.30.1",
-    "server_gateway": "10.22.40.1",
-    "client_port": "Fa0/2",
-    "client2_port": "Fa0/4",
-    "server_port": "Fa0/6",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/LT-22"
+    "work": "work/sprint-02/LT-22",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-WH",
+          "vlan": 30,
+          "ip": "10.22.30.10",
+          "gateway": "10.22.30.1",
+          "port": "SW1 Fa0/2"
+        },
+        {
+          "name": "PC-DISP",
+          "vlan": 30,
+          "ip": "10.22.30.11",
+          "gateway": "10.22.30.1",
+          "port": "SW2 Fa0/4"
+        },
+        {
+          "name": "SRV",
+          "vlan": 40,
+          "ip": "10.22.40.10",
+          "gateway": "10.22.40.1",
+          "port": "SW2 Fa0/6"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.22.30.1",
+          "subnet": "10.22.30.0/24"
+        },
+        {
+          "interface": "Gi0/0.40",
+          "vlan": 40,
+          "ip": "10.22.40.1",
+          "subnet": "10.22.40.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
+        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
+      ]
+    }
   },
   {
     "variant": "2.3",
@@ -191,23 +385,52 @@
     "object": "Отправления",
     "field1": "tracking",
     "field2": "destination",
-    "client_label": "Диспетчеры",
-    "server_label": "Сервер логистики",
-    "vlan_client": 30,
-    "vlan_server": 40,
-    "client_subnet": "10.23.30.0/24",
-    "server_subnet": "10.23.40.0/24",
-    "client_ip": "10.23.30.10",
-    "client2_ip": "10.23.30.11",
-    "server_ip": "10.23.40.10",
-    "client_gateway": "10.23.30.1",
-    "server_gateway": "10.23.40.1",
-    "client_port": "Fa0/2",
-    "client2_port": "Fa0/4",
-    "server_port": "Fa0/6",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/LT-23"
+    "work": "work/sprint-02/LT-23",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-WH",
+          "vlan": 30,
+          "ip": "10.23.30.10",
+          "gateway": "10.23.30.1",
+          "port": "SW1 Fa0/2"
+        },
+        {
+          "name": "PC-DISP",
+          "vlan": 30,
+          "ip": "10.23.30.11",
+          "gateway": "10.23.30.1",
+          "port": "SW2 Fa0/4"
+        },
+        {
+          "name": "SRV",
+          "vlan": 40,
+          "ip": "10.23.40.10",
+          "gateway": "10.23.40.1",
+          "port": "SW2 Fa0/6"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.23.30.1",
+          "subnet": "10.23.30.0/24"
+        },
+        {
+          "interface": "Gi0/0.40",
+          "vlan": 40,
+          "ip": "10.23.40.1",
+          "subnet": "10.23.40.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
+        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
+      ]
+    }
   },
   {
     "variant": "2.4",
@@ -221,23 +444,52 @@
     "object": "Отправления",
     "field1": "tracking",
     "field2": "destination",
-    "client_label": "Диспетчеры",
-    "server_label": "Сервер логистики",
-    "vlan_client": 30,
-    "vlan_server": 40,
-    "client_subnet": "10.24.30.0/24",
-    "server_subnet": "10.24.40.0/24",
-    "client_ip": "10.24.30.10",
-    "client2_ip": "10.24.30.11",
-    "server_ip": "10.24.40.10",
-    "client_gateway": "10.24.30.1",
-    "server_gateway": "10.24.40.1",
-    "client_port": "Fa0/2",
-    "client2_port": "Fa0/4",
-    "server_port": "Fa0/6",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/LT-24"
+    "work": "work/sprint-02/LT-24",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-WH",
+          "vlan": 30,
+          "ip": "10.24.30.10",
+          "gateway": "10.24.30.1",
+          "port": "SW1 Fa0/2"
+        },
+        {
+          "name": "PC-DISP",
+          "vlan": 30,
+          "ip": "10.24.30.11",
+          "gateway": "10.24.30.1",
+          "port": "SW2 Fa0/4"
+        },
+        {
+          "name": "SRV",
+          "vlan": 40,
+          "ip": "10.24.40.10",
+          "gateway": "10.24.40.1",
+          "port": "SW2 Fa0/6"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.24.30.1",
+          "subnet": "10.24.30.0/24"
+        },
+        {
+          "interface": "Gi0/0.40",
+          "vlan": 40,
+          "ip": "10.24.40.1",
+          "subnet": "10.24.40.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
+        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
+      ]
+    }
   },
   {
     "variant": "2.5",
@@ -251,23 +503,52 @@
     "object": "Отправления",
     "field1": "tracking",
     "field2": "destination",
-    "client_label": "Диспетчеры",
-    "server_label": "Сервер логистики",
-    "vlan_client": 30,
-    "vlan_server": 40,
-    "client_subnet": "10.25.30.0/24",
-    "server_subnet": "10.25.40.0/24",
-    "client_ip": "10.25.30.10",
-    "client2_ip": "10.25.30.11",
-    "server_ip": "10.25.40.10",
-    "client_gateway": "10.25.30.1",
-    "server_gateway": "10.25.40.1",
-    "client_port": "Fa0/2",
-    "client2_port": "Fa0/4",
-    "server_port": "Fa0/6",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/LT-25"
+    "work": "work/sprint-02/LT-25",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-WH",
+          "vlan": 30,
+          "ip": "10.25.30.10",
+          "gateway": "10.25.30.1",
+          "port": "SW1 Fa0/2"
+        },
+        {
+          "name": "PC-DISP",
+          "vlan": 30,
+          "ip": "10.25.30.11",
+          "gateway": "10.25.30.1",
+          "port": "SW2 Fa0/4"
+        },
+        {
+          "name": "SRV",
+          "vlan": 40,
+          "ip": "10.25.40.10",
+          "gateway": "10.25.40.1",
+          "port": "SW2 Fa0/6"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.30",
+          "vlan": 30,
+          "ip": "10.25.30.1",
+          "subnet": "10.25.30.0/24"
+        },
+        {
+          "interface": "Gi0/0.40",
+          "vlan": 40,
+          "ip": "10.25.40.1",
+          "subnet": "10.25.40.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)",
+        "SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)"
+      ]
+    }
   },
   {
     "variant": "3.1",
@@ -281,23 +562,64 @@
     "object": "Сервисные работы",
     "field1": "equipment",
     "field2": "work_type",
-    "client_label": "Инженеры",
-    "server_label": "Сервер обслуживания",
-    "vlan_client": 50,
-    "vlan_server": 60,
-    "client_subnet": "10.31.50.0/24",
-    "server_subnet": "10.31.60.0/24",
-    "client_ip": "10.31.50.10",
-    "client2_ip": "10.31.50.11",
-    "server_ip": "10.31.60.10",
-    "client_gateway": "10.31.50.1",
-    "server_gateway": "10.31.60.1",
-    "client_port": "Fa0/3",
-    "client2_port": "Fa0/5",
-    "server_port": "Fa0/7",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/SP-31"
+    "work": "work/sprint-02/SP-31",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-ENG1",
+          "vlan": 50,
+          "ip": "10.31.50.10",
+          "gateway": "10.31.50.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "PC-ENG2",
+          "vlan": 50,
+          "ip": "10.31.50.11",
+          "gateway": "10.31.50.1",
+          "port": "SW1 Fa0/5"
+        },
+        {
+          "name": "SRV",
+          "vlan": 60,
+          "ip": "10.31.60.10",
+          "gateway": "10.31.60.1",
+          "port": "SW1 Fa0/7"
+        },
+        {
+          "name": "PC-GUEST",
+          "vlan": null,
+          "ip": "10.31.70.10",
+          "gateway": "10.31.70.1",
+          "port": "R1 Gi0/1"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.50",
+          "vlan": 50,
+          "ip": "10.31.50.1",
+          "subnet": "10.31.50.0/24"
+        },
+        {
+          "interface": "Gi0/0.60",
+          "vlan": 60,
+          "ip": "10.31.60.1",
+          "subnet": "10.31.60.0/24"
+        },
+        {
+          "interface": "Gi0/1",
+          "vlan": null,
+          "ip": "10.31.70.1",
+          "subnet": "10.31.70.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
+      ]
+    }
   },
   {
     "variant": "3.2",
@@ -311,23 +633,64 @@
     "object": "Сервисные работы",
     "field1": "equipment",
     "field2": "work_type",
-    "client_label": "Инженеры",
-    "server_label": "Сервер обслуживания",
-    "vlan_client": 50,
-    "vlan_server": 60,
-    "client_subnet": "10.32.50.0/24",
-    "server_subnet": "10.32.60.0/24",
-    "client_ip": "10.32.50.10",
-    "client2_ip": "10.32.50.11",
-    "server_ip": "10.32.60.10",
-    "client_gateway": "10.32.50.1",
-    "server_gateway": "10.32.60.1",
-    "client_port": "Fa0/3",
-    "client2_port": "Fa0/5",
-    "server_port": "Fa0/7",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/SP-32"
+    "work": "work/sprint-02/SP-32",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-ENG1",
+          "vlan": 50,
+          "ip": "10.32.50.10",
+          "gateway": "10.32.50.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "PC-ENG2",
+          "vlan": 50,
+          "ip": "10.32.50.11",
+          "gateway": "10.32.50.1",
+          "port": "SW1 Fa0/5"
+        },
+        {
+          "name": "SRV",
+          "vlan": 60,
+          "ip": "10.32.60.10",
+          "gateway": "10.32.60.1",
+          "port": "SW1 Fa0/7"
+        },
+        {
+          "name": "PC-GUEST",
+          "vlan": null,
+          "ip": "10.32.70.10",
+          "gateway": "10.32.70.1",
+          "port": "R1 Gi0/1"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.50",
+          "vlan": 50,
+          "ip": "10.32.50.1",
+          "subnet": "10.32.50.0/24"
+        },
+        {
+          "interface": "Gi0/0.60",
+          "vlan": 60,
+          "ip": "10.32.60.1",
+          "subnet": "10.32.60.0/24"
+        },
+        {
+          "interface": "Gi0/1",
+          "vlan": null,
+          "ip": "10.32.70.1",
+          "subnet": "10.32.70.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
+      ]
+    }
   },
   {
     "variant": "3.3",
@@ -341,23 +704,64 @@
     "object": "Сервисные работы",
     "field1": "equipment",
     "field2": "work_type",
-    "client_label": "Инженеры",
-    "server_label": "Сервер обслуживания",
-    "vlan_client": 50,
-    "vlan_server": 60,
-    "client_subnet": "10.33.50.0/24",
-    "server_subnet": "10.33.60.0/24",
-    "client_ip": "10.33.50.10",
-    "client2_ip": "10.33.50.11",
-    "server_ip": "10.33.60.10",
-    "client_gateway": "10.33.50.1",
-    "server_gateway": "10.33.60.1",
-    "client_port": "Fa0/3",
-    "client2_port": "Fa0/5",
-    "server_port": "Fa0/7",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/SP-33"
+    "work": "work/sprint-02/SP-33",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-ENG1",
+          "vlan": 50,
+          "ip": "10.33.50.10",
+          "gateway": "10.33.50.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "PC-ENG2",
+          "vlan": 50,
+          "ip": "10.33.50.11",
+          "gateway": "10.33.50.1",
+          "port": "SW1 Fa0/5"
+        },
+        {
+          "name": "SRV",
+          "vlan": 60,
+          "ip": "10.33.60.10",
+          "gateway": "10.33.60.1",
+          "port": "SW1 Fa0/7"
+        },
+        {
+          "name": "PC-GUEST",
+          "vlan": null,
+          "ip": "10.33.70.10",
+          "gateway": "10.33.70.1",
+          "port": "R1 Gi0/1"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.50",
+          "vlan": 50,
+          "ip": "10.33.50.1",
+          "subnet": "10.33.50.0/24"
+        },
+        {
+          "interface": "Gi0/0.60",
+          "vlan": 60,
+          "ip": "10.33.60.1",
+          "subnet": "10.33.60.0/24"
+        },
+        {
+          "interface": "Gi0/1",
+          "vlan": null,
+          "ip": "10.33.70.1",
+          "subnet": "10.33.70.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
+      ]
+    }
   },
   {
     "variant": "3.4",
@@ -371,23 +775,64 @@
     "object": "Сервисные работы",
     "field1": "equipment",
     "field2": "work_type",
-    "client_label": "Инженеры",
-    "server_label": "Сервер обслуживания",
-    "vlan_client": 50,
-    "vlan_server": 60,
-    "client_subnet": "10.34.50.0/24",
-    "server_subnet": "10.34.60.0/24",
-    "client_ip": "10.34.50.10",
-    "client2_ip": "10.34.50.11",
-    "server_ip": "10.34.60.10",
-    "client_gateway": "10.34.50.1",
-    "server_gateway": "10.34.60.1",
-    "client_port": "Fa0/3",
-    "client2_port": "Fa0/5",
-    "server_port": "Fa0/7",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/SP-34"
+    "work": "work/sprint-02/SP-34",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-ENG1",
+          "vlan": 50,
+          "ip": "10.34.50.10",
+          "gateway": "10.34.50.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "PC-ENG2",
+          "vlan": 50,
+          "ip": "10.34.50.11",
+          "gateway": "10.34.50.1",
+          "port": "SW1 Fa0/5"
+        },
+        {
+          "name": "SRV",
+          "vlan": 60,
+          "ip": "10.34.60.10",
+          "gateway": "10.34.60.1",
+          "port": "SW1 Fa0/7"
+        },
+        {
+          "name": "PC-GUEST",
+          "vlan": null,
+          "ip": "10.34.70.10",
+          "gateway": "10.34.70.1",
+          "port": "R1 Gi0/1"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.50",
+          "vlan": 50,
+          "ip": "10.34.50.1",
+          "subnet": "10.34.50.0/24"
+        },
+        {
+          "interface": "Gi0/0.60",
+          "vlan": 60,
+          "ip": "10.34.60.1",
+          "subnet": "10.34.60.0/24"
+        },
+        {
+          "interface": "Gi0/1",
+          "vlan": null,
+          "ip": "10.34.70.1",
+          "subnet": "10.34.70.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
+      ]
+    }
   },
   {
     "variant": "3.5",
@@ -401,22 +846,63 @@
     "object": "Сервисные работы",
     "field1": "equipment",
     "field2": "work_type",
-    "client_label": "Инженеры",
-    "server_label": "Сервер обслуживания",
-    "vlan_client": 50,
-    "vlan_server": 60,
-    "client_subnet": "10.35.50.0/24",
-    "server_subnet": "10.35.60.0/24",
-    "client_ip": "10.35.50.10",
-    "client2_ip": "10.35.50.11",
-    "server_ip": "10.35.60.10",
-    "client_gateway": "10.35.50.1",
-    "server_gateway": "10.35.60.1",
-    "client_port": "Fa0/3",
-    "client2_port": "Fa0/5",
-    "server_port": "Fa0/7",
-    "trunk": "Gi0/1",
-    "router": "Gi0/0",
-    "work": "work/sprint-02/SP-35"
+    "work": "work/sprint-02/SP-35",
+    "network": {
+      "revision": 2,
+      "mask": "255.255.255.0",
+      "endpoints": [
+        {
+          "name": "PC-ENG1",
+          "vlan": 50,
+          "ip": "10.35.50.10",
+          "gateway": "10.35.50.1",
+          "port": "SW1 Fa0/3"
+        },
+        {
+          "name": "PC-ENG2",
+          "vlan": 50,
+          "ip": "10.35.50.11",
+          "gateway": "10.35.50.1",
+          "port": "SW1 Fa0/5"
+        },
+        {
+          "name": "SRV",
+          "vlan": 60,
+          "ip": "10.35.60.10",
+          "gateway": "10.35.60.1",
+          "port": "SW1 Fa0/7"
+        },
+        {
+          "name": "PC-GUEST",
+          "vlan": null,
+          "ip": "10.35.70.10",
+          "gateway": "10.35.70.1",
+          "port": "R1 Gi0/1"
+        }
+      ],
+      "router_interfaces": [
+        {
+          "interface": "Gi0/0.50",
+          "vlan": 50,
+          "ip": "10.35.50.1",
+          "subnet": "10.35.50.0/24"
+        },
+        {
+          "interface": "Gi0/0.60",
+          "vlan": 60,
+          "ip": "10.35.60.1",
+          "subnet": "10.35.60.0/24"
+        },
+        {
+          "interface": "Gi0/1",
+          "vlan": null,
+          "ip": "10.35.70.1",
+          "subnet": "10.35.70.0/24"
+        }
+      ],
+      "trunks": [
+        "SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)"
+      ]
+    }
   }
 ]

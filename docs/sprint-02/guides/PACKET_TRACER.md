@@ -1,14 +1,51 @@
 # Packet Tracer: VLAN, маршрутизация и ACL
 
-Программа устанавливается на локальный компьютер, не в Codespaces. Официальный ресурс: https://www.netacad.com/resources/lab-downloads . Используйте доступную преподавателю версию 8.2.x или совместимую актуальную; старую сборку скачивайте только из официального источника, если она доступна. Войдите в учебный аккаунт Cisco при необходимости.
+Работайте локально, не в Codespaces. Официальный ресурс: https://www.netacad.com/resources/lab-downloads . Используйте доступную преподавателю совместимую версию Packet Tracer. Файл `.pkt` создаётся вручную; SVG — схема, не готовый проект. Симулятор не подключён к реальной сети Codespaces.
 
-## Соберите топологию
+## Сначала выберите компанию
 
-- TechStore: [магазины и учёт](../assets/s2_ts-network.svg).
-- LogiTrans: [диспетчеры и логистика](../assets/s2_lt-network.svg).
-- ServicePro: [инженеры и обслуживание](../assets/s2_sp-network.svg).
+Откройте [индивидуальные параметры](../VARIANTS.md) и [матрицу проверок S2-03](../tasks/S2-03.md). На PC/Server в Desktop → IP Configuration задайте адрес, маску /24 и свой шлюз. На SRV → Services → HTTP включите HTTP. Для PC–Switch и Switch–Router используйте Copper Straight-Through; Switch–Switch и прямой PC–Router — Copper Cross-Over либо Auto (Automatically Choose Connection Type). На 2960 команды trunk encapsulation не нужны. Проверьте реальные имена интерфейсов (`show ip interface brief`) и состояние линков.
 
-Добавьте Router 1941, Switch 2960, два PC и Server. Кабель Copper Straight-Through. Подключите PC и Server к своим Fa-портам, Gi0/1 коммутатора к Gi0/0 маршрутизатора. На PC и Server откройте Desktop → IP Configuration; введите адрес, /24 (255.255.255.0) и шлюз из [таблицы](../VARIANTS.md). На Server → Services → HTTP включите HTTP. Если имена интерфейсов отличаются, используйте фактические из `show ip interface brief`.
+### TechStore
+
+[Магазин: кассы, администрация, серверная](../assets/s2_ts-network.svg). Устройства: R1 (1941), SW1 (2960), PC-CASH, PC-ADMIN, SRV.
+
+- PC-CASH Fa0 ↔ SW1 Fa0/1 (VLAN 10)
+- PC-ADMIN Fa0 ↔ SW1 Fa0/3 (VLAN 20)
+- SRV Fa0 ↔ SW1 Fa0/5 (VLAN 30)
+- SW1 Gi0/1 ↔ R1 Gi0/0 (10,20,30)
+
+Два расширенных ACL inbound: на R1 Gi0/0.10 и Gi0/0.20. В каждом сначала разрешите нужные протоколы к конкретному SRV (TCP 80; у администратора также ICMP), затем запретите оставшийся IP-трафик к серверной и другому рабочему VLAN, завершите permit ip any any. Не фильтруйте ответы SRV на серверном подинтерфейсе.
+
+До ACL: Оба PC: HTTP и ping к SRV; ping между PC в обоих направлениях; ping собственного шлюза.
+
+### LogiTrans
+
+[Склад и диспетчерская: два коммутатора](../assets/s2_lt-network.svg). Устройства: R1 (1941), SW1 и SW2 (2960), PC-WH, PC-DISP, SRV.
+
+- PC-WH Fa0 ↔ SW1 Fa0/2 (VLAN 30)
+- PC-DISP Fa0 ↔ SW2 Fa0/4 (VLAN 30)
+- SRV Fa0 ↔ SW2 Fa0/6 (VLAN 40)
+- SW1 Gi0/1 ↔ SW2 Gi0/2 (30,40)
+- SW2 Gi0/1 ↔ R1 Gi0/0 (30,40)
+
+Создайте VLAN 30 и 40 на обоих SW; оба trunk пропускают 30,40. Расширенный ACL inbound на R1 Gi0/0.30: разрешите TCP 80 к SRV, запретите оставшийся IP-трафик к VLAN 40, завершите permit ip any any. Не используйте ACL на trunk коммутаторов для этой задачи.
+
+До ACL: Оба PC: HTTP и ping к SRV; ping между PC через межкоммутаторный trunk; ping собственного шлюза.
+
+### ServicePro
+
+[Сервис: инженерная сеть и гостевой интерфейс](../assets/s2_sp-network.svg). Устройства: R1 (1941), SW1 (2960), PC-ENG1, PC-ENG2, PC-GUEST, SRV.
+
+- PC-ENG1 Fa0 ↔ SW1 Fa0/3 (VLAN 50)
+- PC-ENG2 Fa0 ↔ SW1 Fa0/5 (VLAN 50)
+- SRV Fa0 ↔ SW1 Fa0/7 (VLAN 60)
+- PC-GUEST Fa0 ↔ R1 Gi0/1 (отдельная подсеть, без VLAN)
+- SW1 Gi0/1 ↔ R1 Gi0/0 (50,60)
+
+Два расширенных ACL inbound: R1 Gi0/0.50 — HTTP к SRV разрешён, остальное к VLAN 60 запрещено; R1 Gi0/1 — запрет IP из гостевой подсети к VLAN 50 и 60. Оба списка завершите permit ip any any, чтобы сохранить доступ к своему шлюзу. На Gi0/1 задайте обычный IP и no shutdown; encapsulation dot1Q не используется.
+
+До ACL: Оба инженера и гость: HTTP и ping к SRV; гость ping обоих инженеров и своего шлюза; инженеры ping друг друга.
 
 ## Пример на отдельной учебной сети
 
@@ -80,4 +117,15 @@ show ip interface gi0/0.10
 
 Wildcard 0.0.0.255 соответствует /24. ACL проверяется сверху вниз, первое совпадение определяет результат. `in` — при поступлении с VLAN клиентов на маршрутизатор. HTTP к серверу разрешён, ping к серверу запрещён; остальные обращения в данном примере разрешены последней строкой. Это не полноценный межсетевой экран и не двусторонняя политика. Проверьте HTTP и ping с обоих PC, проверьте счётчики (если доступны в модели). Если ACL блокирует всё, проверьте адреса, порядок строк и направление.
 
-На обоих устройствах `copy running-config startup-config` (подтвердить Enter). Затем File → Save As → `network.pkt`. Сохраните также `network.md`: адреса, порты, правила, результаты до/после. Файл `.pkt` создаётся в Packet Tracer вручную; SVG — схема, не готовый проект. Симулятор не подключён к реальной сети Codespaces.
+## Перенесите принцип на свой вариант
+
+Демонстрационная конфигурация выше не является решением вашей задачи. В TechStore добавьте третий VLAN и подинтерфейс; в LogiTrans повторите VLAN и trunk на втором коммутаторе; в ServicePro настройте физический Gi0/1 как отдельную IP-подсеть. Для разрешения ping к конкретному серверу используйте `permit icmp <сеть-источник> 0.0.0.255 host <IP-сервера>` до запрета оставшегося IP-трафика. Для межсегментного запрета — `deny ip <сеть-источник> 0.0.0.255 <сеть-назначения> 0.0.0.255`. Угловые скобки и слова-заполнители заменяйте адресами, не вводите буквально. Проверяйте порядок и направление ACL. `permit ip any any` в конце сохраняет прочий трафик; это ограниченная учебная политика, не полноценный межсетевой экран.
+
+### Диагностика
+
+- На каждом SW: `show vlan brief`, `show interfaces trunk`. На R1: `show ip interface brief`, `show ip route` (все сети connected).
+- Сначала проверьте маршрутизацию без фильтров. Если не работает, проверьте кабели, access VLAN, allowed VLAN, адрес/маску/шлюз, `no shutdown` и HTTP Service.
+- После ACL: `show access-lists`, `show ip interface Gi0/0.<VLAN>` или `show ip interface Gi0/1`. Проверьте ожидаемые результаты из своей матрицы; используйте Simulation (ARP/ICMP/TCP/HTTP) при диагностике. Одна VLAN на двух SW не маршрутизируется через R1.
+- На каждом SW и R1: `copy running-config startup-config` (Enter). File → Save As → `network.pkt`. Запишите `network.md` с проверками до/после и приложите файлы к коммиту.
+
+Справка: https://tutorials.ptnetacad.net/help/default/connectionsLinks.htm ; https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_se/configuration/guide/scg_2960/swacl.html (для справки по IOS используйте также документацию соответствующего устройства).
