@@ -129,3 +129,16 @@ Wildcard 0.0.0.255 соответствует /24. ACL проверяется с
 - На каждом SW и R1: `copy running-config startup-config` (Enter). File → Save As → `network.pkt`. Запишите `network.md` с проверками до/после и приложите файлы к коммиту.
 
 Справка: https://tutorials.ptnetacad.net/help/default/connectionsLinks.htm ; https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst2960/software/release/15-2_2_se/configuration/guide/scg_2960/swacl.html (для справки по IOS используйте также документацию соответствующего устройства).
+
+## Быстрая самопроверка перед ACL
+
+| Что проверить | Где | Зачем |
+|---|---|---|
+| IP/маска/шлюз | Desktop → IP Configuration | Шлюз должен находиться в своей подсети |
+| VLAN и access-порт | `show vlan brief` | Устройство в нужном L2-сегменте |
+| Trunk и allowed VLAN | `show interfaces trunk` | Теги VLAN проходят через нужный линк |
+| Подинтерфейсы и маршруты | `show ip interface brief`, `show ip route` | Межсетевой обмен возможен до ACL |
+| HTTP и ping | PC → Server | Разные протоколы; проверять отдельно |
+| Направление и порядок ACL | `show ip interface`, `show access-lists` | Сначала точное разрешение, затем ограничение |
+
+В LogiTrans связь клиентов одной VLAN проходит через два коммутатора без маршрутизации. В ServicePro гостевой Gi0/1 — L3-интерфейс без VLAN-тега. В TechStore три VLAN, поэтому одного примера с двумя подинтерфейсами недостаточно: переносите принцип, а не адреса. Политики и матрицы — в [S2-03](../tasks/S2-03.md).
