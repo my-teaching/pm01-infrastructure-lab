@@ -22,7 +22,7 @@
 | [tasks/](tasks/) | Порядок выполнения и результаты каждой из трёх задач. Точные индивидуальные условия — в YouGile. |
 | [guides/](guides/) | Практические руководства: Linux, ACL, Bash, PostgreSQL, Packet Tracer и Wireshark. |
 | [assets/](assets/) | Наглядные схемы сетей трёх компаний и принцип захвата трафика. SVG — иллюстрации, а не готовые проекты Packet Tracer. Структура БД и матрица ролей показаны в [POSTGRESQL.md](guides/POSTGRESQL.md#структура-бд-компаний). |
-| [templates/REPORT.md](templates/REPORT.md) | Необязательный шаблон для записи команд, проверок и выводов. |
+| [templates/REPORT.md](templates/REPORT.md) | Шаблоны [linux.md](templates/REPORT.md#s2-01--linuxmd), [db.md](templates/REPORT.md#s2-02--dbmd), [network.md](templates/REPORT.md#s2-03--networkmd). |
 | [prepare-db.py](../../sprint-02/scripts/prepare-db.py) | Подготовка учебной схемы для S2-02 в работающей БД. Запускается из корня стенда только при переходе к этой задаче. |
 | [sprint-02/sql/](../../sprint-02/sql/) | `s2_ts.sql` — TechStore, `s2_lt.sql` — LogiTrans, `s2_sp.sql` — ServicePro. Сценарий сам выбирает файл по коду работающего приложения. Вручную запускать все три не нужно. |
 
