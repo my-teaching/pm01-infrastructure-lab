@@ -12,8 +12,11 @@
 |---|---|---|
 | 01 | [Спринт 01](docs/sprint-01/README.md) | [INC-01 · веб-сервис недоступен (403)](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-01/incident-01/docs/sprint-01/INC-01/INC-01.md) |
 | 02 | [Спринт 02](docs/sprint-02/README.md) | [INC-02 · несанкционированный доступ](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-02/incident-02/docs/sprint-02/INC-02/INC-02.md) |
+| 03 | [Спринт 03](docs/sprint-03/README.md) | [INC-03 · нарушение целостности конфигурации](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-03/incident-03/docs/sprint-03/INC-03/INC-03.md) |
 
 Ссылка на инцидент открывает инструкцию преподавателя. Решения сохраняйте в собственном репозитории. Для работы используйте отдельный приватный Codespace.
+
+[Перед INC-03 проверьте версию приложения](docs/sprint-03/guides/CHECK.md). Если у вас ранняя копия, откройте эту проверку до обновления файлов.
 
 ## Где искать информацию
 
