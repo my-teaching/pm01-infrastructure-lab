@@ -1,0 +1,26 @@
+### 01. Health — исправный API и соединение с БД
+GET http://127.0.0.1:8080/api/health
+
+### 02. Info — текущий вариант
+GET http://127.0.0.1:8080/api/info
+
+### 03. Список заявок
+GET http://127.0.0.1:8080/api/tickets
+
+### 04. Создать заявку — замените unit_code на свой из GET /api/info
+POST http://127.0.0.1:8080/api/tickets
+Content-Type: application/json
+
+{"title":"Проверка учебной заявки","unit_code":"TS-11","category":"Оборудование","priority":"normal"}
+
+### 05. Изменить статус — подставьте ID заявки из ответа POST
+PATCH http://127.0.0.1:8080/api/tickets/1/status
+Content-Type: application/json
+
+{"status":"in_progress"}
+
+### 06. Безопасный тест ошибки валидации (ожидается HTTP 400)
+POST http://127.0.0.1:8080/api/tickets
+Content-Type: application/json
+
+{"title":"A","unit_code":"TS-11"}

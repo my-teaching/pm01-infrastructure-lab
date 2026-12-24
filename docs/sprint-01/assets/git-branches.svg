@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img"><title>Ветка — указатель на последний коммит</title><desc>Ветка test создаётся на B. После коммита C main остаётся на B, test указывает на C.</desc><defs>
+<marker id="blue" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2563a6"/></marker>
+<marker id="green" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#18765b"/></marker>
+<marker id="gray" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#61778b"/></marker>
+<marker id="orange" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#a35b15"/></marker>
+</defs><rect width="100%" height="100%" rx="16" fill="#fff"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="460.0" y="36" font-size="25" fill="#20364c" font-weight="bold" text-anchor="middle">Ветка — указатель на последний коммит</text>
+<rect x="24" y="62" width="414" height="264" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<rect x="482" y="62" width="414" height="264" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<text x="231" y="94" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">1. Создали ветку test</text>
+<text x="689" y="94" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">2. Сделали коммит в test</text>
+<text x="231" y="123" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">git checkout -b test</text>
+<text x="689" y="123" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">git commit</text>
+<path d="M100 210 H275" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="210" r="19" fill="#2563a6"/>
+<text x="100" y="216" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+<circle cx="275" cy="210" r="19" fill="#2563a6"/>
+<text x="275" y="216" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+<rect x="239.0" y="143" width="72" height="30" rx="7" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="275" y="165" font-size="16" fill="#2563a6" font-weight="bold" text-anchor="middle">main</text>
+<path d="M275 174 V187" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="239.0" y="256" width="72" height="30" rx="7" fill="#fff" stroke="#18765b" stroke-width="1.5"/>
+<text x="275" y="278" font-size="16" fill="#18765b" font-weight="bold" text-anchor="middle">test</text>
+<path d="M275 256 V233" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="231" y="308" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">Обе ветки указывают на B</text>
+<path d="M540 205 H665" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M665 205 L760 260" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="540" cy="205" r="19" fill="#2563a6"/>
+<text x="540" y="211" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+<circle cx="665" cy="205" r="19" fill="#2563a6"/>
+<text x="665" y="211" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+<circle cx="760" cy="260" r="19" fill="#18765b"/>
+<text x="760" y="266" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="629.0" y="141" width="72" height="30" rx="7" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="665" y="163" font-size="16" fill="#2563a6" font-weight="bold" text-anchor="middle">main</text>
+<path d="M665 172 V184" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="799.0" y="246" width="72" height="30" rx="7" fill="#fff" stroke="#18765b" stroke-width="1.5"/>
+<text x="835" y="268" font-size="16" fill="#18765b" font-weight="bold" text-anchor="middle">test</text>
+<path d="M798 260 H781" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="689" y="308" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">main осталась на B</text>
+<text x="460" y="360" font-size="18" fill="#20364c" font-weight="normal" text-anchor="middle">Переключение ветки меняет отслеживаемые файлы, а не создаёт новый сервер.</text>
+</g></svg>

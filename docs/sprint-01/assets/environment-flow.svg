@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="300" viewBox="0 0 920 300" role="img"><title>Как приложение получает UNIT_CODE</title><desc>Файл .env или переменная оболочки используются Compose при подстановке. environment передаёт значение контейнеру app.</desc><defs>
+<marker id="blue" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2563a6"/></marker>
+<marker id="green" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#18765b"/></marker>
+<marker id="gray" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#61778b"/></marker>
+<marker id="orange" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#a35b15"/></marker>
+</defs><rect width="100%" height="100%" rx="16" fill="#fff"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="460.0" y="36" font-size="25" fill="#20364c" font-weight="bold" text-anchor="middle">Как приложение получает UNIT_CODE</text>
+<rect x="24" y="92" width="224" height="132" rx="12" fill="#f4f8fc" stroke="#2563a6" stroke-width="1.5"/>
+<text x="136" y="123" font-size="20" fill="#2563a6" font-weight="bold" text-anchor="middle">.env / оболочка</text>
+<text x="136" y="150" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">UNIT_CODE=SP-35</text>
+<rect x="348" y="92" width="224" height="132" rx="12" fill="#f4f8fc" stroke="#a35b15" stroke-width="1.5"/>
+<text x="460" y="123" font-size="20" fill="#a35b15" font-weight="bold" text-anchor="middle">compose.yaml</text>
+<text x="460" y="150" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">environment:</text>
+<text x="460" y="174" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">UNIT_CODE:</text>
+<text x="460" y="198" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">${UNIT_CODE}</text>
+<rect x="672" y="92" width="224" height="132" rx="12" fill="#f4f8fc" stroke="#18765b" stroke-width="1.5"/>
+<text x="784" y="123" font-size="20" fill="#18765b" font-weight="bold" text-anchor="middle">Контейнер app</text>
+<text x="784" y="150" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">process.env.UNIT_CODE</text>
+<text x="784" y="174" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">SP-35</text>
+<path d="M248 153 H341" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="297" y="135" font-size="12" fill="#2563a6" font-weight="bold" text-anchor="middle">подстановка</text>
+<path d="M572 153 H665" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="622" y="135" font-size="15" fill="#18765b" font-weight="bold" text-anchor="middle">передача</text>
+<text x="460" y="265" font-size="19" fill="#20364c" font-weight="normal" text-anchor="middle">.env сам по себе не передаёт переменные контейнеру.</text>
+</g></svg>

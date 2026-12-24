@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="430" viewBox="0 0 920 430" role="img"><title>Слияние: git checkout main → git merge test</title><desc>Слева fast-forward, справа отдельный коммит слияния двух историй.</desc><defs>
+<marker id="blue" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2563a6"/></marker>
+<marker id="green" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#18765b"/></marker>
+<marker id="gray" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#61778b"/></marker>
+<marker id="orange" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#a35b15"/></marker>
+</defs><rect width="100%" height="100%" rx="16" fill="#fff"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="460.0" y="36" font-size="25" fill="#20364c" font-weight="bold" text-anchor="middle">Слияние: git checkout main → git merge test</text>
+<rect x="24" y="65" width="425" height="318" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<rect x="471" y="65" width="425" height="318" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<text x="236" y="99" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">Если main не менялась</text>
+<text x="683" y="99" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">Если обе ветки менялись</text>
+<text x="236" y="129" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">Fast-forward: main движется к C</text>
+<text x="683" y="129" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">Git объединяет две истории</text>
+<path d="M85 220 H359" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="220" r="19" fill="#2563a6"/>
+<text x="85" y="226" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+<circle cx="222" cy="220" r="19" fill="#2563a6"/>
+<text x="222" y="226" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+<circle cx="359" cy="220" r="19" fill="#18765b"/>
+<text x="359" y="226" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<rect x="186.0" y="160" width="72" height="30" rx="7" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="222" y="182" font-size="16" fill="#2563a6" font-weight="bold" text-anchor="middle">main</text>
+<path d="M262 173 H359 V198" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)" stroke-dasharray="7 6"/>
+<rect x="323.0" y="260" width="72" height="30" rx="7" fill="#fff" stroke="#18765b" stroke-width="1.5"/>
+<text x="359" y="282" font-size="16" fill="#18765b" font-weight="bold" text-anchor="middle">test</text>
+<path d="M359 260 V244" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="236" y="347" font-size="17" fill="#20364c" font-weight="normal" text-anchor="middle">После merge обе ветки на C</text>
+<path d="M520 245 H620 L725 204 H835" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M620 245 L725 290 L835 204" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="520" cy="245" r="19" fill="#2563a6"/>
+<text x="520" y="251" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">A</text>
+<circle cx="620" cy="245" r="19" fill="#2563a6"/>
+<text x="620" y="251" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">B</text>
+<circle cx="725" cy="204" r="19" fill="#2563a6"/>
+<text x="725" y="210" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">C</text>
+<circle cx="725" cy="290" r="19" fill="#18765b"/>
+<text x="725" y="296" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">D</text>
+<circle cx="835" cy="204" r="19" fill="#a35b15"/>
+<text x="835" y="210" font-size="17" fill="#fff" font-weight="bold" text-anchor="middle">M</text>
+<rect x="799.0" y="139" width="72" height="30" rx="7" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="835" y="161" font-size="16" fill="#2563a6" font-weight="bold" text-anchor="middle">main</text>
+<path d="M835 170 V183" fill="none" stroke="#2563a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="689.0" y="317" width="72" height="30" rx="7" fill="#fff" stroke="#18765b" stroke-width="1.5"/>
+<text x="725" y="339" font-size="16" fill="#18765b" font-weight="bold" text-anchor="middle">test</text>
+<path d="M725 317 V311" fill="none" stroke="#18765b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="683" y="363" font-size="17" fill="#20364c" font-weight="normal" text-anchor="middle">M — коммит слияния</text>
+<text x="460" y="411" font-size="18" fill="#20364c" font-weight="normal" text-anchor="middle">Сначала переключитесь на ветку, которая должна получить изменения.</text>
+</g></svg>

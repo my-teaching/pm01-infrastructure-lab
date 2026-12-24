@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img"><title>Где искать журналы Nginx</title><desc>Обычный Nginx пишет в файлы. Официальный контейнер направляет журналы в stdout/stderr, которые собирает Docker.</desc><defs>
+<marker id="blue" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#2563a6"/></marker>
+<marker id="green" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#18765b"/></marker>
+<marker id="gray" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#61778b"/></marker>
+<marker id="orange" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L9 5 L0 10 Z" fill="#a35b15"/></marker>
+</defs><rect width="100%" height="100%" rx="16" fill="#fff"/><g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="460.0" y="36" font-size="25" fill="#20364c" font-weight="bold" text-anchor="middle">Где искать журналы Nginx</text>
+<rect x="24" y="62" width="425" height="230" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<rect x="471" y="62" width="425" height="230" rx="12" fill="#f4f8fc" stroke="#c0cfdd" stroke-width="1.5"/>
+<text x="236" y="94" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">Обычная установка</text>
+<text x="683" y="94" font-size="21" fill="#20364c" font-weight="bold" text-anchor="middle">Официальный Docker-образ</text>
+<rect x="139" y="115" width="194" height="44" rx="12" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="236" y="144" font-size="19" fill="#2563a6" font-weight="bold" text-anchor="middle">Nginx</text>
+<path d="M236 159 V183" fill="none" stroke="#61778b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="586" y="115" width="194" height="44" rx="12" fill="#fff" stroke="#2563a6" stroke-width="1.5"/>
+<text x="683" y="144" font-size="19" fill="#2563a6" font-weight="bold" text-anchor="middle">Nginx</text>
+<path d="M683 159 V183" fill="none" stroke="#61778b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="69" y="190" width="334" height="72" rx="12" fill="#fff" stroke="#18765b" stroke-width="1.5"/>
+<text x="236" y="218" font-size="18" fill="#18765b" font-weight="bold" text-anchor="middle">access.log / error.log</text>
+<text x="236" y="244" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">/var/log/nginx/</text>
+<rect x="517" y="190" width="332" height="72" rx="12" fill="#fff" stroke="#a35b15" stroke-width="1.5"/>
+<text x="683" y="217" font-size="18" fill="#a35b15" font-weight="bold" text-anchor="middle">stdout / stderr</text>
+<text x="683" y="244" font-size="17" fill="#61778b" font-weight="normal" text-anchor="middle">Docker собирает потоки</text>
+<text x="236" y="318" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">tail /var/log/nginx/access.log</text>
+<text x="683" y="318" font-size="16" fill="#20364c" font-weight="normal" text-anchor="middle">docker compose logs nginx</text>
+</g></svg>

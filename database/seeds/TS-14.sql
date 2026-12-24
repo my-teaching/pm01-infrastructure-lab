@@ -1,0 +1,4 @@
+-- Синтетические данные для личного варианта. Повторный запуск не дублирует строки.
+INSERT INTO tickets (company,variant,unit_code,title,category,priority) SELECT 'TechStore','1.4','TS-14','Не запускается рабочая станция','Оборудование','high' WHERE NOT EXISTS (SELECT 1 FROM tickets WHERE company='TechStore' AND variant='1.4' AND title='Не запускается рабочая станция');
+INSERT INTO tickets (company,variant,unit_code,title,category,priority) SELECT 'TechStore','1.4','TS-14','Проверить подключение в подразделении','Сеть','normal' WHERE NOT EXISTS (SELECT 1 FROM tickets WHERE company='TechStore' AND variant='1.4' AND title='Проверить подключение в подразделении');
+INSERT INTO tickets (company,variant,unit_code,title,category,priority) SELECT 'TechStore','1.4','TS-14','Обновить рабочее ПО','ПО','low' WHERE NOT EXISTS (SELECT 1 FROM tickets WHERE company='TechStore' AND variant='1.4' AND title='Обновить рабочее ПО');

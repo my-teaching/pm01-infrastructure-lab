@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ПМ.01 · Центр заявок</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="container topInner">
+      <div class="brand"><span class="brandMark">PM</span><div><strong>Центр заявок</strong><small>ПМ.01 · учебная автоматизированная система</small></div></div>
+      <span class="labTag">Учебный стенд · Sprint 01</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">РАБОЧАЯ СРЕДА</p>
+        <h1 id="company">Система обработки заявок</h1>
+        <p id="unit" class="muted">Подключаем приложение и базу данных…</p>
+      </div>
+      <div class="health"><span class="dot" id="dot"></span><span id="health">Проверяем API…</span></div>
+    </section>
+    <div class="layout">
+      <section class="card">
+        <div class="sectionhead"><h2>Создать заявку</h2><span class="label">POST /api/tickets</span></div>
+        <form id="ticketForm">
+          <label for="title">Название проблемы</label>
+          <input id="title" name="title" minlength="5" maxlength="120" required placeholder="Например: не работает принтер">
+          <div class="twoCols">
+            <div><label for="category">Категория</label><select id="category"><option>Оборудование</option><option>Сеть</option><option>ПО</option><option>Доступ</option></select></div>
+            <div><label for="priority">Приоритет</label><select id="priority"><option value="normal">Обычный</option><option value="low">Низкий</option><option value="high">Высокий</option></select></div>
+          </div>
+          <button type="submit" id="createBtn">Создать заявку</button>
+          <p id="message" role="status" aria-live="polite" class="muted small">Данные сохраняются в учебной PostgreSQL.</p>
+        </form>
+      </section>
+      <section class="card ticketsCard">
+        <div class="sectionhead"><h2>Список заявок</h2><span class="label">GET /api/tickets</span></div>
+        <div class="tabs"><span id="count">0 заявок</span><button type="button" class="secondary" id="refresh">Обновить</button></div>
+        <ul id="ticketList" class="ticketList"><li class="empty">Загружаем данные…</li></ul>
+      </section>
+    </div>
+    <section class="hint">
+      <strong>Что проверяем на практике?</strong>
+      <p>Откройте DevTools → Network: найдите GET и POST, изучите статус HTTP и JSON. Затем проверьте ту же заявку SQL-запросом в PostgreSQL. Своя HTML-страница для S1-02 находится по адресу <code>/variants/ВАШ-ID/</code>.</p>
+      <p class="warning">Это учебная система без авторизации. Не публикуйте порт Codespaces и не используйте реальные персональные данные.</p>
+    </section>
+  </main>
+</body>
+</html>

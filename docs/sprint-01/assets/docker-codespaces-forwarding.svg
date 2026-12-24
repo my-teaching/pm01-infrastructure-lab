@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<title id="title">Codespaces: два разных перенаправления</title><desc id="desc">Локальный VS Code может перенаправлять порт на localhost; браузерный Codespaces использует HTTPS URL. Оба пути ведут к опубликованному порту в удалённой среде.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#245ca0"/></marker><marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#245ca0"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#168578"/></marker><marker id="green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#168578"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7156a3"/></marker><marker id="purple-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#7156a3"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a96015"/></marker><marker id="amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#a96015"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#56728f"/></marker><marker id="gray-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#56728f"/></marker>
+</defs>
+<rect width="1200" height="560" rx="22" fill="#f6f9fd"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="600" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#152b44">Codespaces: два разных перенаправления</text>
+<rect x="35" y="72" width="1130" height="110" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#152b44">Компьютер студента</text>
+<rect x="65" y="112" width="510" height="52" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="320.0" y="145.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">VS Code Desktop · localhost:8080</text>
+<rect x="625" y="112" width="510" height="52" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="880.0" y="145.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Браузер · HTTPS URL Codespaces</text>
+<path d="M320 164 V208 H600 V226" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<path d="M880 164 V208 H600" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="35" y="225" width="1130" height="286" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="255" text-anchor="middle" font-size="20" font-weight="700" fill="#152b44">Удалённое окружение Codespace</text>
+<rect x="355" y="272" width="490" height="65" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="600.0" y="299.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Codespaces Port Forwarding</text>
+<text x="600.0" y="326.5" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">доступ к удалённому порту 8080</text>
+<path d="M600 337 V361" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#blue)"/>
+<rect x="355" y="361" width="490" height="62" rx="14" fill="#fff1dd" stroke="#a96015" stroke-width="2"/>
+<text x="600.0" y="387.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Docker Port Publishing</text>
+<text x="600.0" y="414.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">127.0.0.1:8080 → nginx:80</text>
+<path d="M600 423 V448" fill="none" stroke="#168578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="355" y="448" width="490" height="48" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="600.0" y="479.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Nginx · сеть backend</text>
+<text x="875" y="390" text-anchor="start" font-size="18" font-weight="700" fill="#152b44">Docker Engine</text>
+<text x="875" y="414" text-anchor="start" font-size="17" font-weight="400" fill="#152b44">в Linux-окружении</text>
+<text x="600" y="537" text-anchor="middle" font-size="18" font-weight="400" fill="#245ca0">В Codespaces проверяйте видимость порта: Private. Не публикуйте БД.</text>
+</g></svg>

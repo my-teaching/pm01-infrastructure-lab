@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="455" viewBox="0 0 1200 455" role="img" aria-labelledby="title desc">
+<title id="title">Сеть backend в учебном Docker Compose</title><desc id="desc">Nginx, Node.js и PostgreSQL подключены к сети pm01-lab_backend. Внутренний DNS разрешает имена сервисов.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#245ca0"/></marker><marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#245ca0"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#168578"/></marker><marker id="green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#168578"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7156a3"/></marker><marker id="purple-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#7156a3"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a96015"/></marker><marker id="amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#a96015"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#56728f"/></marker><marker id="gray-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#56728f"/></marker>
+</defs>
+<rect width="1200" height="455" rx="22" fill="#f6f9fd"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="600" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#152b44">Сеть backend в учебном Docker Compose</text>
+<rect x="30" y="75" width="1140" height="325" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="106" text-anchor="middle" font-size="21" font-weight="700" fill="#152b44">pm01-lab_backend · driver bridge</text>
+<rect x="70" y="130" width="310" height="80" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="225.0" y="165.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Nginx</text>
+<text x="225.0" y="192.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">nginx:80</text>
+<path d="M225 210 V265" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="445" y="130" width="310" height="80" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="600.0" y="165.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Node.js</text>
+<text x="600.0" y="192.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">app:3000</text>
+<path d="M600 210 V265" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="820" y="130" width="310" height="80" rx="14" fill="#f1edfc" stroke="#7156a3" stroke-width="2"/>
+<text x="975.0" y="165.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">PostgreSQL</text>
+<text x="975.0" y="192.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">db:5432</text>
+<path d="M975 210 V265" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="70" y="265" width="1060" height="62" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="405" y="304" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Linux Bridge</text>
+<path d="M225 210 V277 H600 V210" fill="none" stroke="#168578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M610 210 V315 H975 V210" fill="none" stroke="#7156a3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#purple)"/>
+<text x="415" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#168578">HTTP</text>
+<text x="800" y="250" text-anchor="middle" font-size="18" font-weight="700" fill="#7156a3">PostgreSQL</text>
+<text x="600" y="371" text-anchor="middle" font-size="20" font-weight="700" fill="#152b44">Встроенный DNS: app → IP приложения, db → IP базы</text>
+<text x="600" y="432" text-anchor="middle" font-size="18" font-weight="400" fill="#245ca0">Публикация портов app и db на хосте для такого обмена не нужна.</text>
+</g></svg>
