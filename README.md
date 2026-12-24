@@ -11,6 +11,7 @@
 | Спринт | Задания и руководства | Отдельная ветка инцидента |
 |---|---|---|
 | 01 | [Спринт 01](docs/sprint-01/README.md) | [INC-01 · веб-сервис недоступен (403)](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-01/incident-01/docs/sprint-01/INC-01/INC-01.md) |
+| 02 | [Спринт 02](docs/sprint-02/README.md) | [INC-02 · несанкционированный доступ](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-02/incident-02/docs/sprint-02/INC-02/INC-02.md) |
 
 Ссылка на инцидент открывает инструкцию преподавателя. Решения сохраняйте в собственном репозитории. Для работы используйте отдельный приватный Codespace.
 
