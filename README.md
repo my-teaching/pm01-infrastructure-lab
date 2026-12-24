@@ -6,6 +6,12 @@
 
 **Это один развивающийся проект, а не новый стенд на каждую неделю.** У каждого студента — собственный репозиторий и рабочее окружение. Задания и дополнительные материалы публикуются по мере прохождения практики.
 
+## Спринт 04 · Восстановление инфраструктуры
+
+[Начните с перехода](docs/sprint-04/update/Переход.md). Если в вашей личной ветке ещё нет документации, скачайте [патч перехода](docs/sprint-04/update/pm01-s4-student.patch) кнопкой Download raw file. Он добавляет только учебные материалы. Затем откройте [задания и шаблоны](docs/sprint-04/README.md).
+
+[Проверка стенда перед S4-01 и INC-04](docs/sprint-04/guides/CHECK.md) · [Как продолжить после перерыва](docs/sprint-04/guides/CHECK.md#продолжение-работы)
+
 ## Быстрый переход
 
 | Спринт | Задания и руководства | Отдельная ветка инцидента |
@@ -13,6 +19,7 @@
 | 01 | [Спринт 01](docs/sprint-01/README.md) | [INC-01 · веб-сервис недоступен (403)](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-01/incident-01/docs/sprint-01/INC-01/INC-01.md) |
 | 02 | [Спринт 02](docs/sprint-02/README.md) | [INC-02 · несанкционированный доступ](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-02/incident-02/docs/sprint-02/INC-02/INC-02.md) |
 | 03 | [Спринт 03](docs/sprint-03/README.md) | [INC-03 · нарушение целостности конфигурации](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-03/incident-03/docs/sprint-03/INC-03/INC-03.md) |
+| 04 | [Спринт 04](docs/sprint-04/README.md) | [INC-04 · потеря заявок и аварийное восстановление](https://github.com/my-teaching/pm01-infrastructure-lab/blob/sprint-04/incident-04/docs/sprint-04/INC-04/INC-04.md) |
 
 Ссылка на инцидент открывает инструкцию преподавателя. Решения сохраняйте в собственном репозитории. Для работы используйте отдельный приватный Codespace.
 
